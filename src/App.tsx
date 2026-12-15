@@ -1,26 +1,31 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import { TopNavBar } from './components/TopNavBar';
 import { Hero } from './components/Hero';
 import { ProjectsShowcase } from './components/ProjectsShowcase';
 import { AboutSection } from './components/AboutSection';
-import { ProcessSection } from './components/ProcessSection';
-import { ToolkitSection } from './components/ToolkitSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { CaseStudyPage } from './components/CaseStudyPage';
-import { ServicePage } from './components/ServicePage';
-import { ResumePage } from './components/ResumePage';
-import { ParticleNetwork } from './components/ParticleNetwork';
-import { LoadingScreen } from './components/LoadingScreen';
-import { type Project, projects } from './data/projects';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
+import { type HomeProjectFilter, type Project, projects } from './data/projects';
 import { ArrowLeft } from 'lucide-react';
+
+const CaseStudyPage = lazy(() =>
+  import('./components/CaseStudyPage').then((module) => ({ default: module.CaseStudyPage })),
+);
+const ServicePage = lazy(() =>
+  import('./components/ServicePage').then((module) => ({ default: module.ServicePage })),
+);
+const ResumePage = lazy(() =>
+  import('./components/ResumePage').then((module) => ({ default: module.ResumePage })),
+);
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [currentView, setCurrentView] = useState<'home' | 'all-projects' | 'case-study' | 'service-page' | 'resume'>('home');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedService, setSelectedService] = useState<'ux-research' | 'ui-design' | 'product-design' | null>(null);
+  const [homeProjectFilter, setHomeProjectFilter] = useState<HomeProjectFilter>('all');
 
   // Handle Browser History & Initial URL query params
   useEffect(() => {
@@ -109,27 +114,9 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
-    const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-    );
-
-    revealTargets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
-  }, []);
-
   // Track active section on scroll
   useEffect(() => {
-    const sections = ['hero', 'work', 'about', 'process', 'contact'];
+    const sections = ['hero', 'services', 'work', 'about', 'contact'];
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 250;
@@ -158,42 +145,44 @@ export default function App() {
     }
   };
 
-  return (
-    <div className="bg-[#121221] text-[#e3e0f7] antialiased selection:bg-[#7c3aed] selection:text-[#ede0ff] relative overflow-x-hidden min-h-screen">
-      <LoadingScreen />
-      {/* Dynamic Animated Particle Constellation Canvas */}
-      <ParticleNetwork />
+  const pageTransitionKey = currentView === 'case-study'
+    ? `${currentView}-${selectedProject?.id ?? ''}`
+    : currentView === 'service-page'
+      ? `${currentView}-${selectedService ?? ''}`
+      : currentView;
 
-      {/* Subtle Background Grid Texture */}
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.035] bg-[radial-gradient(#d2bbff_1px,transparent_1px)] [background-size:28px_28px]" />
-      <div className="noise-overlay fixed inset-[-10%] pointer-events-none z-[1] opacity-[0.035]" />
+  return (
+    <div className="bg-[#F4F0EB] text-[#1A1D46] antialiased selection:bg-[#D5B0B0] selection:text-[#1A1D46] relative overflow-x-hidden min-h-screen">
+      <AmbientBackdrop />
+      <div className="noise-overlay fixed inset-[-10%] pointer-events-none z-[1] opacity-[0.03]" />
 
       {/* Floating Top Navigation */}
       {currentView === 'home' && (
         <TopNavBar activeSection={activeSection} onNavigate={scrollToSection} onResumeClick={() => navigateTo('resume')} />
       )}
 
-      {currentView === 'home' ? (
+      <div key={pageTransitionKey} className={`route-enter${currentView === 'home' ? '' : ' route-page'}`}>
+        {currentView === 'home' ? (
         <>
           {/* Main Content Sections */}
           <main className="relative z-10">
             <Hero
               onExploreWork={() => scrollToSection('work')}
-              onContact={() => scrollToSection('contact')}
-              onServiceClick={(id) => navigateTo('service-page', id)}
+              activeProjectFilter={homeProjectFilter}
+              onProjectFilterChange={setHomeProjectFilter}
             />
 
-            <ToolkitSection />
-
             <ProjectsShowcase 
-              limit={6} 
+              limit={4}
+              homeCategoryFilter={homeProjectFilter}
               onViewAll={() => navigateTo('all-projects')} 
               onCaseStudy={(project) => navigateTo('case-study', project)} 
             />
 
-            <AboutSection />
-
-            <ProcessSection />
+            <AboutSection
+              onKnowMore={() => navigateTo('resume')}
+              onServiceClick={(id) => navigateTo('service-page', id)}
+            />
 
             <ContactSection />
 
@@ -204,55 +193,61 @@ export default function App() {
         </>
       ) : currentView === 'case-study' && selectedProject ? (
         <main className="relative z-10 min-h-screen flex flex-col">
-          <CaseStudyPage
-            project={selectedProject}
-            onBack={() => navigateTo('home')}
-          />
-          <div className="mt-auto">
-            <Footer onNavigate={(id) => {
-              navigateTo('home');
-              setTimeout(() => scrollToSection(id), 100);
-            }} />
-          </div>
+          <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+            <CaseStudyPage
+              project={selectedProject}
+              onBack={() => navigateTo('home')}
+            />
+            <div className="mt-auto">
+              <Footer onNavigate={(id) => {
+                navigateTo('home');
+                setTimeout(() => scrollToSection(id), 100);
+              }} />
+            </div>
+          </Suspense>
         </main>
       ) : currentView === 'service-page' && selectedService ? (
         <main className="relative z-10 min-h-screen flex flex-col">
-          <ServicePage
-            serviceId={selectedService}
-            onBack={() => navigateTo('home')}
-            onNavigateToService={(id) => navigateTo('service-page', id)}
-          />
-          <div className="mt-auto">
-            <Footer onNavigate={(id) => {
-              navigateTo('home');
-              setTimeout(() => scrollToSection(id), 100);
-            }} />
-          </div>
+          <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+            <ServicePage
+              serviceId={selectedService}
+              onBack={() => navigateTo('home')}
+              onNavigateToService={(id) => navigateTo('service-page', id)}
+            />
+            <div className="mt-auto">
+              <Footer onNavigate={(id) => {
+                navigateTo('home');
+                setTimeout(() => scrollToSection(id), 100);
+              }} />
+            </div>
+          </Suspense>
         </main>
       ) : currentView === 'resume' ? (
         <main className="relative z-10 min-h-screen flex flex-col">
-          <ResumePage
-            onBack={() => navigateTo('home')}
-            onViewProjects={() => navigateTo('all-projects')}
-            onCaseStudy={(projectId) => {
-              const proj = projects.find((p) => p.id === projectId);
-              if (proj) navigateTo('case-study', proj);
-              else navigateTo('all-projects');
-            }}
-          />
-          <div className="mt-auto">
-            <Footer onNavigate={(id) => {
-              navigateTo('home');
-              setTimeout(() => scrollToSection(id), 100);
-            }} />
-          </div>
+          <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+            <ResumePage
+              onBack={() => navigateTo('home')}
+              onViewProjects={() => navigateTo('all-projects')}
+              onCaseStudy={(projectId) => {
+                const proj = projects.find((p) => p.id === projectId);
+                if (proj) navigateTo('case-study', proj);
+                else navigateTo('all-projects');
+              }}
+            />
+            <div className="mt-auto">
+              <Footer onNavigate={(id) => {
+                navigateTo('home');
+                setTimeout(() => scrollToSection(id), 100);
+              }} />
+            </div>
+          </Suspense>
         </main>
-      ) : (
+        ) : (
         <main className="relative z-10 min-h-screen flex flex-col pt-12">
-          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mb-[-40px] relative z-20">
+          <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mb-[-40px] relative z-20">
             <button
               onClick={() => navigateTo('home')}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[#ccc3d8] transition-all hover:bg-white/10 hover:text-white backdrop-blur-md"
+              className="glass-btn-light inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#1A1D46] transition-all cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back to Home</span>
@@ -271,7 +266,8 @@ export default function App() {
             }} />
           </div>
         </main>
-      )}
+        )}
+      </div>
 
     </div>
   );

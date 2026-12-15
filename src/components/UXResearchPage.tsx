@@ -9,22 +9,22 @@ interface UXResearchPageProps {
 
 export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExploreUIDesign }) => {
   return (
-    <div className="relative z-10 min-h-screen pb-24 text-[#e3e0f7]">
+    <div className="relative z-10 min-h-screen pb-24 text-[#1A1D46]">
       {/* Sticky Back Bar */}
-      <div className="sticky top-0 z-50 border-b border-white/5 bg-[#121221]/80 backdrop-blur-xl">
+      <div className="sticky top-0 z-50 border-b border-white/80 bg-[#FFFCF9]/55 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <button
             onClick={onBack}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-[#ccc3d8] transition-all hover:bg-white/10 hover:text-white backdrop-blur-md"
+            className="glass-btn-light inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#1A1D46] transition-all"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Home</span>
           </button>
           <div className="flex items-center gap-2">
-            <span className="rounded-full border border-[#7c3aed]/30 bg-[#7c3aed]/20 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#c4b5fd]">
+            <span className="glass-chip rounded-full !bg-[#FBEAF0]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C25982]">
               Service Details
             </span>
-            <span className="hidden sm:inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#d2bbff]">
+            <span className="glass-chip hidden sm:inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#3B3B5E]">
               UX Research
             </span>
           </div>
@@ -34,19 +34,19 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
       <article className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
         
         {/* SECTION 01 — Hero / Introduction */}
-        <section className="mb-24 flex flex-col items-center text-center">
+        <section className="glass-surface mb-24 flex flex-col items-center overflow-hidden rounded-[2rem] px-5 py-10 text-center sm:px-8 sm:py-14">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7c3aed] to-[#3626ce] shadow-[0_0_30px_rgba(124,58,237,0.4)]"
+            className="glass-chip mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl !bg-[#FBEAF0]/85"
           >
-            <Search className="h-8 w-8 text-white" />
+            <Search className="h-8 w-8 text-[#C25982]" />
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="mb-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl"
+            className="mb-6 text-4xl font-extrabold tracking-tight text-[#1A1D46] sm:text-6xl md:text-7xl"
           >
             UX Research
           </motion.h1>
@@ -54,7 +54,7 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mx-auto max-w-3xl text-xl font-medium leading-relaxed text-[#c4b5fd] sm:text-2xl"
+            className="mx-auto max-w-3xl text-xl font-medium leading-relaxed text-[#B56D86] sm:text-2xl"
           >
             Understanding people, uncovering problems, and turning insights into meaningful product experiences.
           </motion.p>
@@ -63,7 +63,7 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3, duration: 0.5 }}
-            className="mt-16 w-full overflow-hidden rounded-3xl border border-white/10 shadow-[0_0_50px_rgba(124,58,237,0.15)] relative aspect-[21/9]"
+            className="mt-16 w-full overflow-hidden rounded-3xl border border-[#1A1D46]/10 shadow-[0_0_50px_rgba(181, 109, 134,0.15)] relative aspect-[21/9]"
           >
             <img 
               src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" 
@@ -72,10 +72,10 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
               fetchPriority="high"
               decoding="sync"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#121221] via-transparent to-transparent opacity-80" />
-            <div className="absolute bottom-6 left-6 max-w-xl text-left">
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#a7b4ff] mb-2">The Foundation</p>
-              <p className="text-lg text-white">Understanding users must always precede designing solutions.</p>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#F4F0EB] via-transparent to-transparent opacity-80" />
+            <div className="glass-surface glass-caption absolute bottom-5 left-5 max-w-xl rounded-2xl p-4 text-left sm:bottom-7 sm:left-7 sm:p-5">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#B56D86] mb-2">The Foundation</p>
+              <p className="text-lg text-[#1A1D46]">Understanding users must always precede designing solutions.</p>
             </div>
           </motion.div>
         </section>
@@ -83,19 +83,19 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
         {/* SECTION 02 — What is UX Research? */}
         <section className="mb-32 grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <div className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#7c3aed]">
+            <div className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#B56D86]">
               <Compass className="h-4 w-4" />
               <span>Core Philosophy</span>
             </div>
-            <h2 className="mb-6 text-3xl font-bold text-white sm:text-4xl">What is UX Research?</h2>
-            <p className="mb-6 text-lg leading-relaxed text-[#ccc3d8]">
+            <h2 className="mb-6 text-3xl font-bold text-[#1A1D46] sm:text-4xl">What is UX Research?</h2>
+            <p className="mb-6 text-lg leading-relaxed text-[#3B3B5E]">
               User Experience Research isn't just about asking people what they want. It is the systematic investigation of user behaviors, needs, and motivations through observation techniques, task analysis, and other feedback methodologies.
             </p>
-            <p className="mb-6 text-lg leading-relaxed text-[#ccc3d8]">
+            <p className="mb-6 text-lg leading-relaxed text-[#3B3B5E]">
               While many teams rush to build solutions based on assumptions, proper research identifies the <em>actual</em> problems that need solving. It bridges the gap between what businesses want to achieve, what technology can support, and what users genuinely need.
             </p>
-            <div className="rounded-2xl border border-[#7c3aed]/20 bg-[#7c3aed]/5 p-6">
-              <p className="text-sm font-medium italic text-[#d2bbff]">
+            <div className="glass-card-inner rounded-2xl p-6">
+              <p className="text-sm font-medium italic text-[#3B3B5E]">
                 "If I had an hour to solve a problem, I'd spend 55 minutes thinking about the problem and 5 minutes thinking about solutions." — Albert Einstein
               </p>
             </div>
@@ -107,10 +107,10 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
               { title: 'De-risks Investment', text: 'Ensures we build the right thing before coding starts.' },
               { title: 'Uncovers Opportunity', text: 'Reveals unmet needs that competitors are missing.' }
             ].map((item, i) => (
-              <div key={i} className="rounded-2xl border border-white/5 bg-[#18182b]/60 p-6 backdrop-blur-sm">
-                <Target className="mb-4 h-6 w-6 text-[#a7b4ff]" />
-                <h3 className="mb-2 font-bold text-white">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-[#a8a2b5]">{item.text}</p>
+              <div key={i} className="glass-surface rounded-2xl p-6">
+                <Target className="mb-4 h-6 w-6 text-[#B56D86]" />
+                <h3 className="mb-2 font-bold text-[#1A1D46]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#5D5D73]">{item.text}</p>
               </div>
             ))}
           </div>
@@ -119,20 +119,20 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
         {/* SECTION 03 — Research Methodologies */}
         <section className="mb-32">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">Research Methodologies</h2>
-            <p className="mx-auto max-w-2xl text-lg text-[#ccc3d8]">
+            <h2 className="mb-4 text-3xl font-bold text-[#1A1D46] sm:text-4xl">Research Methodologies</h2>
+            <p className="mx-auto max-w-2xl text-lg text-[#3B3B5E]">
               A balanced research strategy requires both qualitative depth and quantitative scale. Here is how I approach gathering comprehensive insights.
             </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2">
             {/* Qualitative */}
-            <div className="rounded-3xl border border-[#ffb0cd]/20 bg-gradient-to-br from-[#ffb0cd]/5 to-transparent p-8 sm:p-10">
-              <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#ffb0cd]/20 text-[#ffb0cd]">
+            <div className="glass-surface rounded-3xl p-8 sm:p-10">
+              <div className="glass-chip mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl !bg-[#FBEAF0]/85 text-[#C25982]">
                 <Users className="h-6 w-6" />
               </div>
-              <h3 className="mb-4 text-2xl font-bold text-white">Qualitative Research</h3>
-              <p className="mb-8 text-[#ccc3d8]">Explores the "Why" and "How". This helps us understand underlying motivations, frustrations, and mental models.</p>
+              <h3 className="mb-4 text-2xl font-bold text-[#1A1D46]">Qualitative Research</h3>
+              <p className="mb-8 text-[#3B3B5E]">Explores the "Why" and "How". This helps us understand underlying motivations, frustrations, and mental models.</p>
               <ul className="space-y-4">
                 {[
                   ['User Interviews', 'Deep-dive conversations to uncover attitudes and experiences.'],
@@ -141,10 +141,10 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
                   ['Card Sorting', 'Understanding how users categorize information.']
                 ].map(([title, desc], i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-[#ffb0cd]" />
+                    <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-[#C25982]" />
                     <div>
-                      <strong className="block text-white">{title}</strong>
-                      <span className="text-sm text-[#a8a2b5]">{desc}</span>
+                      <strong className="block text-[#1A1D46]">{title}</strong>
+                      <span className="text-sm text-[#5D5D73]">{desc}</span>
                     </div>
                   </li>
                 ))}
@@ -152,12 +152,12 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
             </div>
 
             {/* Quantitative */}
-            <div className="rounded-3xl border border-[#34d399]/20 bg-gradient-to-br from-[#34d399]/5 to-transparent p-8 sm:p-10">
-              <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#34d399]/20 text-[#34d399]">
+            <div className="glass-surface rounded-3xl p-8 sm:p-10">
+              <div className="glass-chip mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl !bg-[#FBEAF0]/85 text-[#C25982]">
                 <BarChart className="h-6 w-6" />
               </div>
-              <h3 className="mb-4 text-2xl font-bold text-white">Quantitative Research</h3>
-              <p className="mb-8 text-[#ccc3d8]">Measures the "What" and "How Many". This provides statistical confidence and tracks behavior at scale.</p>
+              <h3 className="mb-4 text-2xl font-bold text-[#1A1D46]">Quantitative Research</h3>
+              <p className="mb-8 text-[#3B3B5E]">Measures the "What" and "How Many". This provides statistical confidence and tracks behavior at scale.</p>
               <ul className="space-y-4">
                 {[
                   ['Surveys & Questionnaires', 'Gathering structured feedback from a large user base.'],
@@ -166,10 +166,10 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
                   ['A/B Testing', 'Comparing performance between different design variations.']
                 ].map(([title, desc], i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-[#34d399]" />
+                    <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-[#B56D86]" />
                     <div>
-                      <strong className="block text-white">{title}</strong>
-                      <span className="text-sm text-[#a8a2b5]">{desc}</span>
+                      <strong className="block text-[#1A1D46]">{title}</strong>
+                      <span className="text-sm text-[#5D5D73]">{desc}</span>
                     </div>
                   </li>
                 ))}
@@ -181,13 +181,13 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
         {/* SECTION 04 — My UX Research Process */}
         <section className="mb-32">
           <div className="mb-12">
-            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">My Research Process</h2>
-            <p className="max-w-2xl text-lg text-[#ccc3d8]">
+            <h2 className="mb-4 text-3xl font-bold text-[#1A1D46] sm:text-4xl">My Research Process</h2>
+            <p className="max-w-2xl text-lg text-[#3B3B5E]">
               A structured, repeatable methodology ensures that insights are reliable, actionable, and directly tied to business outcomes.
             </p>
           </div>
 
-          <div className="relative space-y-8 before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-[#7c3aed] before:via-[#3626ce] before:to-transparent">
+          <div className="relative space-y-8 before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-[#1A1D46] before:via-[#1A1D46] before:to-transparent">
             {[
               {
                 step: '01',
@@ -221,12 +221,12 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
               }
             ].map((item, index) => (
               <div key={item.step} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-[#121221] bg-gradient-to-br from-[#7c3aed] to-[#3626ce] font-bold text-white shadow-[0_0_15px_rgba(124,58,237,0.5)] md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 ml-0 md:ml-0">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-[#F4F0EB] bg-gradient-to-br from-[#1A1D46] to-[#3B3B5E] font-bold text-[#F4F0EB] md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 ml-0 md:ml-0">
                   {item.step}
                 </div>
-                <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] rounded-2xl border border-white/5 bg-[#18182b]/80 p-6 backdrop-blur-sm transition-all hover:border-[#7c3aed]/40 hover:bg-[#18182b] ml-4 md:ml-0">
-                  <h3 className="mb-2 text-xl font-bold text-white">{item.title}</h3>
-                  <p className="text-[#a8a2b5] leading-relaxed">{item.desc}</p>
+                <div className="glass-surface ml-4 w-[calc(100%-4rem)] rounded-2xl p-6 transition-all hover:-translate-y-0.5 md:ml-0 md:w-[calc(50%-3rem)]">
+                  <h3 className="mb-2 text-xl font-bold text-[#1A1D46]">{item.title}</h3>
+                  <p className="text-[#5D5D73] leading-relaxed">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -234,8 +234,8 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
         </section>
 
         {/* SECTION 05 — Research Techniques & Tools */}
-        <section className="mb-32 rounded-3xl border border-[#7c3aed]/20 bg-gradient-to-br from-[#1e1b4b]/40 to-[#121221] p-8 sm:p-12">
-          <h2 className="mb-10 text-3xl font-bold text-white text-center">Techniques & Tools</h2>
+        <section className="glass-surface mb-32 rounded-3xl p-8 sm:p-12">
+          <h2 className="mb-10 text-3xl font-bold text-[#1A1D46] text-center">Techniques & Tools</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { tool: 'Figma & FigJam', desc: 'For collaborative research documentation, affinity mapping, and visualizing user journeys.' },
@@ -245,9 +245,9 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
               { tool: 'User Interviews', desc: 'Recording and analyzing qualitative feedback using structured interview scripts.' },
               { tool: 'Competitor Benchmarking', desc: 'Evaluating market alternatives to identify industry standards and opportunities.' }
             ].map((item, i) => (
-              <div key={i} className="rounded-2xl bg-[#121221] p-6 border border-white/5">
-                <h3 className="mb-2 text-lg font-bold text-[#c4b5fd]">{item.tool}</h3>
-                <p className="text-sm text-[#a8a2b5] leading-relaxed">{item.desc}</p>
+              <div key={i} className="glass-card-inner rounded-2xl p-6">
+                <h3 className="mb-2 text-lg font-bold text-[#B56D86]">{item.tool}</h3>
+                <p className="text-sm text-[#5D5D73] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -256,8 +256,8 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
         {/* SECTION 06 — Research Deliverables */}
         <section className="mb-32">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl">Research Deliverables</h2>
-            <p className="mx-auto max-w-2xl text-lg text-[#ccc3d8]">
+            <h2 className="mb-4 text-3xl font-bold text-[#1A1D46] sm:text-4xl">Research Deliverables</h2>
+            <p className="mx-auto max-w-2xl text-lg text-[#3B3B5E]">
               The outputs of a research engagement are tangible, actionable artifacts that guide the entire product team.
             </p>
           </div>
@@ -272,10 +272,10 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
               { icon: LayoutTemplate, title: 'Wireframe Concepts', desc: 'Early structural solutions to tested problems.' },
               { icon: CheckCircle2, title: 'Actionable Insights', desc: 'Direct recommendations for UI design.' }
             ].map((item, i) => (
-              <div key={i} className="flex flex-col items-start rounded-2xl border border-white/5 bg-[#18182b]/40 p-6 transition-all hover:bg-[#18182b]/80">
-                <item.icon className="mb-4 h-6 w-6 text-[#8b7ffc]" />
-                <h3 className="mb-2 font-bold text-white">{item.title}</h3>
-                <p className="text-xs text-[#a8a2b5] leading-relaxed">{item.desc}</p>
+              <div key={i} className="glass-surface flex flex-col items-start rounded-2xl p-6 transition-all hover:-translate-y-0.5">
+                <item.icon className="mb-4 h-6 w-6 text-[#C25982]" />
+                <h3 className="mb-2 font-bold text-[#1A1D46]">{item.title}</h3>
+                <p className="text-xs text-[#5D5D73] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -283,23 +283,23 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
 
         {/* SECTION 07 — Why UX Research Matters */}
         <section className="mb-32">
-          <div className="rounded-3xl bg-gradient-to-r from-[#7c3aed]/10 to-[#3626ce]/10 border border-[#7c3aed]/20 p-8 sm:p-16 text-center">
-            <h2 className="mb-6 text-3xl font-bold text-white sm:text-4xl">The Bottom Line Impact</h2>
-            <p className="mx-auto mb-12 max-w-3xl text-lg leading-relaxed text-[#ccc3d8]">
+          <div className="glass-surface rounded-3xl p-8 text-center sm:p-16">
+            <h2 className="mb-6 text-3xl font-bold text-[#1A1D46] sm:text-4xl">The Bottom Line Impact</h2>
+            <p className="mx-auto mb-12 max-w-3xl text-lg leading-relaxed text-[#3B3B5E]">
               Skipping research to save time is a false economy. UX research prevents the expensive mistake of building a product perfectly, only to realize it's the wrong product. It aligns product decisions with actual user needs, improves retention, and uncovers opportunities for genuine innovation.
             </p>
             <div className="grid gap-6 sm:grid-cols-3">
               <div>
-                <p className="text-4xl font-extrabold text-[#d2bbff] mb-2">100x</p>
-                <p className="text-sm text-[#a8a2b5]">Cheaper to fix problems during research than after development</p>
+                <p className="text-4xl font-extrabold text-[#3B3B5E] mb-2">100x</p>
+                <p className="text-sm text-[#5D5D73]">Cheaper to fix problems during research than after development</p>
               </div>
               <div>
-                <p className="text-4xl font-extrabold text-[#d2bbff] mb-2">ROI</p>
-                <p className="text-sm text-[#a8a2b5]">Directly improves conversion and customer retention</p>
+                <p className="text-4xl font-extrabold text-[#3B3B5E] mb-2">ROI</p>
+                <p className="text-sm text-[#5D5D73]">Directly improves conversion and customer retention</p>
               </div>
               <div>
-                <p className="text-4xl font-extrabold text-[#d2bbff] mb-2">Clarity</p>
-                <p className="text-sm text-[#a8a2b5]">Aligns stakeholders around objective user data</p>
+                <p className="text-4xl font-extrabold text-[#3B3B5E] mb-2">Clarity</p>
+                <p className="text-sm text-[#5D5D73]">Aligns stakeholders around objective user data</p>
               </div>
             </div>
           </div>
@@ -307,19 +307,19 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
 
         {/* SECTION - My Thoughts */}
         <section className="mb-32">
-          <div className="rounded-3xl border border-[#7c3aed]/30 bg-[#1e1b4b]/40 p-8 sm:p-12 relative overflow-hidden">
+          <div className="glass-surface relative overflow-hidden rounded-3xl p-8 sm:p-12">
             <div className="absolute top-0 right-0 h-full w-2/3 sm:w-1/2 opacity-20 sm:opacity-30 pointer-events-none [mask-image:linear-gradient(to_left,black,transparent)]">
               <img src="/images/ux_research_anime.jpg" alt="UX Research Anime Character" className="h-full w-full object-cover object-center" />
             </div>
             <div className="relative z-10">
-              <div className="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#d2bbff]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#7c3aed]" />
+              <div className="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#3B3B5E]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#1A1D46]" />
                 Personal Note
               </div>
-              <h2 className="mb-6 text-3xl font-bold text-white">My Thoughts on Research</h2>
+              <h2 className="mb-6 text-3xl font-bold text-[#1A1D46]">My Thoughts on Research</h2>
               <div className="max-w-3xl relative mt-8">
-                <span className="absolute -left-4 -top-8 text-8xl text-[#7c3aed]/50 font-serif leading-none" aria-hidden="true">&ldquo;</span>
-                <div className="space-y-6 text-xl leading-relaxed text-[#e3e0f7] italic relative z-10 pl-6 sm:pl-10 border-l-2 border-[#7c3aed]/30">
+                <span className="absolute -left-4 -top-8 text-8xl text-[#B56D86]/50 font-serif leading-none" aria-hidden="true">&ldquo;</span>
+                <div className="space-y-6 text-xl leading-relaxed text-[#1A1D46] italic relative z-10 pl-6 sm:pl-10 border-l-2 border-[#B56D86]/30">
                   <p>
                     To me, UX Research is the most humbling part of the design process. It is the moment where assumptions are stripped away, and we are forced to confront reality. 
                   </p>
@@ -334,15 +334,15 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
 
         {/* SECTION 08 — Final Takeaway / CTA */}
         <section className="text-center pb-12">
-          <h2 className="mb-6 text-3xl font-bold text-white">Ready to turn insights into interfaces?</h2>
-          <p className="mb-8 text-lg text-[#ccc3d8]">
+          <h2 className="mb-6 text-3xl font-bold text-[#1A1D46]">Ready to turn insights into interfaces?</h2>
+          <p className="mb-8 text-lg text-[#3B3B5E]">
             Great research sets the foundation, but great UI design brings it to life.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             {onExploreUIDesign && (
               <button 
                 onClick={onExploreUIDesign}
-                className="inline-flex items-center gap-2 rounded-full bg-[#7c3aed] px-8 py-4 text-sm font-bold text-white transition-all hover:bg-[#6d28d9] hover:shadow-[0_0_30px_rgba(124,58,237,0.4)]"
+                className="glass-btn-dark inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-bold text-[#F4F0EB] transition-all cursor-pointer"
               >
                 Explore My UI Design Process
                 <ChevronRight className="h-4 w-4" />
@@ -350,7 +350,7 @@ export const UXResearchPage: React.FC<UXResearchPageProps> = ({ onBack, onExplor
             )}
             <button 
               onClick={onBack}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-8 py-4 text-sm font-bold text-white transition-all hover:bg-white/10"
+              className="glass-btn-light inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-bold text-[#1A1D46] transition-all cursor-pointer"
             >
               View Case Studies
             </button>

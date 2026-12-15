@@ -1,801 +1,233 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Layers,
-  Mail,
-  Palette,
-  PenTool,
-} from 'lucide-react';
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react';
-import { AnimatedCounter } from './AnimatedCounter';
+import React, { useEffect, useState } from 'react';
+import { ArrowDown, ArrowRight, Play, Sparkles, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import type { HomeProjectFilter } from '../data/projects';
 
 interface HeroProps {
   onExploreWork: () => void;
-  onContact: () => void;
-  onServiceClick: (id: string) => void;
+  activeProjectFilter: HomeProjectFilter;
+  onProjectFilterChange: (filter: HomeProjectFilter) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   onExploreWork,
-  onContact,
-  onServiceClick,
+  activeProjectFilter,
+  onProjectFilterChange,
 }) => {
-  const heroRef = useRef<HTMLElement>(null);
+  const [introOpen, setIntroOpen] = useState(false);
 
-  const [pointer, setPointer] = useState({
-    x: 0,
-    y: 0,
-  });
-
-  const { scrollY } = useScroll();
-
-  const smoothScroll = useSpring(scrollY, {
-    stiffness: 100,
-    damping: 30,
-  });
-
-  const contentY = useTransform(
-    smoothScroll,
-    [0, 700],
-    [0, 70]
-  );
-
-  const contentOpacity = useTransform(
-    smoothScroll,
-    [0, 440],
-    [1, 0]
-  );
+  const filters: Array<{ value: HomeProjectFilter; label: string }> = [
+    { value: 'all', label: 'All' },
+    { value: 'app', label: 'App' },
+    { value: 'website', label: 'Website' },
+    { value: 'dashboard', label: 'Dashboard' },
+  ];
 
   useEffect(() => {
-    const hero = heroRef.current;
-
-    if (!hero) return;
-
-    const handlePointerMove = (event: PointerEvent) => {
-      const bounds = hero.getBoundingClientRect();
-
-      setPointer({
-        x: ((event.clientX - bounds.left) / bounds.width - 0.5) * 2,
-        y: ((event.clientY - bounds.top) / bounds.height - 0.5) * 2,
-      });
+    if (!introOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIntroOpen(false);
     };
-
-    const resetPointer = () => {
-      setPointer({
-        x: 0,
-        y: 0,
-      });
-    };
-
-    hero.addEventListener('pointermove', handlePointerMove, {
-      passive: true,
-    });
-
-    hero.addEventListener('pointerleave', resetPointer);
-
-    return () => {
-      hero.removeEventListener('pointermove', handlePointerMove);
-      hero.removeEventListener('pointerleave', resetPointer);
-    };
-  }, []);
-
-  const services = [
-    {
-      id: 'ux-research',
-      icon: Layers,
-      img: '/images/anime/ux_research.jpg',
-      title: 'UX Research',
-      text: 'Uncovering the "why" before building the "what" with deep user insights.',
-    },
-    {
-      id: 'ui-design',
-      icon: Palette,
-      img: '/images/anime/ui_design.jpg',
-      title: 'UI Design',
-      text: 'Crafting pixel-perfect, accessible, and highly engaging interfaces.',
-    },
-    {
-      id: 'product-design',
-      icon: PenTool,
-      img: '/images/anime/product_design.jpg',
-      title: 'Product Design',
-      text: 'End-to-end strategic design linking business goals with user needs.',
-    },
-  ];
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [introOpen]);
 
   return (
     <section
-      ref={heroRef}
       id="hero"
       aria-label="Introduction"
-      className="
-        relative
-        min-h-[920px]
-        overflow-hidden
-        px-4
-        pb-8
-        pt-0
-        sm:px-6
-        lg:min-h-[900px]
-        lg:px-8
-      "
+      className="relative overflow-hidden px-4 pb-6 pt-20 sm:px-6 lg:px-8 lg:pt-24"
     >
-      {/* =====================================================
-          HERO PORTRAIT
-          ===================================================== */}
-
-      <div
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          z-[1]
-          overflow-hidden
-        "
-      >
-        <video
-          src="https://i.imgur.com/RsA5oUi.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
+      {/* Portrait & Organic Geometric Backdrop Stage */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] mx-auto h-[620px] max-w-[1320px] overflow-hidden lg:h-[680px]">
+        <img
+          src="/images/hero-background.webp"
+          alt=""
           aria-hidden="true"
-          className="
-            absolute
-            top-[55px]
-            right-[-10%]
-            w-[1150px]
-            max-w-none
-            h-auto
-            object-contain
-            object-top
-            opacity-100
-            brightness-[1.03]
-            saturate-[1.08]
-            lg:top-[65px]
-            lg:right-[-1%]
-            lg:w-[1000px]
-            xl:top-[65px]
-            xl:right-[1%]
-            xl:w-[1080px]
-            2xl:top-[70px]
-            2xl:right-[2%]
-            2xl:w-[1160px]
-          "
+          fetchPriority="high"
+          className="h-full w-full object-cover object-[74%_top] opacity-40 sm:opacity-60 lg:object-center lg:opacity-100"
         />
-
-        {/* Left-side dark blend for headline readability */}
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-r
-            from-[#030817]
-            via-[#030817]/78
-            via-[48%]
-            to-transparent
-          "
-        />
-
-        {/* Bottom fade */}
-        <div
-          className="
-            absolute
-            inset-x-0
-            bottom-0
-            h-[42%]
-            bg-gradient-to-t
-            from-[#030817]
-            via-[#030817]/75
-            to-transparent
-          "
-        />
-
-        {/* Right-side atmospheric fade */}
-        <div
-          className="
-            absolute
-            inset-y-0
-            right-0
-            w-[25%]
-            bg-gradient-to-l
-            from-[#030817]/20
-            to-transparent
-          "
-        />
-
-        {/* Subtle UI/UX-focused purple glow */}
-        <div
-          className="
-            absolute
-            right-[5%]
-            top-[18%]
-            h-[500px]
-            w-[500px]
-            rounded-full
-            bg-[#4f46e5]/10
-            blur-[140px]
-          "
-        />
+        {/* Soft readability fade on mobile/tablet & clean seamless edges */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F4F0EB]/92 via-[#F4F0EB]/65 to-transparent lg:from-[#F4F0EB]/45 lg:via-transparent lg:to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-[14%] bg-gradient-to-r from-[#F4F0EB] to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-[14%] bg-gradient-to-l from-[#F4F0EB] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#F4F0EB] via-[#F4F0EB]/75 to-transparent" />
       </div>
 
-      {/* =====================================================
-          INTERACTIVE POINTER GLOW
-          ===================================================== */}
-
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          x: pointer.x * 18,
-          y: pointer.y * 14,
-          opacity: pointer.x === 0 ? 0 : 0.3,
-        }}
-        transition={{
-          type: 'spring',
-          stiffness: 120,
-          damping: 20,
-        }}
-        className="
-          pointer-events-none
-          absolute
-          z-[2]
-          h-64
-          w-64
-          -translate-x-1/2
-          -translate-y-1/2
-          rounded-full
-          bg-[#7c3aed]/25
-          blur-[100px]
-        "
-        style={{
-          left: `${52 + pointer.x * 12}%`,
-          top: `${48 + pointer.y * 12}%`,
-        }}
-      />
-
-      {/* =====================================================
-          MAIN HERO CONTAINER
-          ===================================================== */}
-
-      <div
-        className="
-          relative
-          z-10
-          mx-auto
-          w-full
-          max-w-7xl
-          pt-[108px]
-        "
-      >
-        {/* LEFT CONTENT */}
-
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
         <motion.div
-          className="
-            flex
-            max-w-[610px]
-            flex-col
-            items-start
-            text-left
-            lg:min-h-[650px]
-          "
-          style={{
-            y: contentY,
-            opacity: contentOpacity,
-          }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65 }}
+          className="flex min-h-[430px] max-w-[540px] flex-col justify-center pb-10 pt-8 sm:min-h-[470px] lg:min-h-[520px] lg:pb-16"
         >
-          {/* STATUS BADGE */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="
-              mb-7
-              inline-flex
-              items-center
-              gap-2.5
-              rounded-full
-              border
-              border-[#7c3aed]/40
-              bg-[#1e1b4b]/55
-              px-3.5
-              py-1.5
-              backdrop-blur-md
-              shadow-[0_0_20px_rgba(124,58,237,0.16)]
-            "
-          >
-            <span className="relative flex h-2 w-2">
-              <span
-                className="
-                  absolute
-                  inline-flex
-                  h-full
-                  w-full
-                  animate-ping
-                  rounded-full
-                  bg-[#34d399]
-                  opacity-60
-                "
-              />
-              <span
-                className="
-                  relative
-                  inline-flex
-                  h-2
-                  w-2
-                  rounded-full
-                  bg-[#10b981]
-                "
-              />
-            </span>
+          <h1 className="mb-5 max-w-[500px] text-[36px] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#1A1D46] sm:text-[46px] lg:text-[50px]">
+            Shaping the future
+            <br />
+            with thoughtful
+            <br />
+            <span className="text-[#C25982]">design.</span>
+          </h1>
 
-            <span
-              className="
-                text-xs
-                font-semibold
-                uppercase
-                tracking-wide
-                text-[#d2bbff]
-              "
-            >
-              OPEN TO WORK
-            </span>
+          <p className="mb-7 max-w-[390px] text-[15px] leading-[1.6] text-[#5D5D73] sm:text-base">
+            UI/UX Designer &amp; Developer, crafting meaningful digital experiences.
+          </p>
 
-            <span className="text-[10px] text-[#958da1]">
-              UI/UX · CMS · FIGMA
-            </span>
-          </motion.div>
-
-          {/* MAIN HEADLINE */}
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="
-              mb-6
-              max-w-[700px]
-              text-3xl
-              font-extrabold
-              leading-[1.15]
-              tracking-tight
-              text-white
-              sm:text-4xl
-              md:text-5xl
-              lg:text-[3.25rem]
-            "
-          >
-            Shaping the future of digital with{' '}
-            <span
-              className="
-                relative
-                inline-block
-                bg-gradient-to-r
-                from-[#c4b5fd]
-                via-[#d2bbff]
-                to-[#f9a8d4]
-                bg-clip-text
-                text-transparent
-              "
-            >
-              purpose-driven design.
-
-              <motion.span
-                initial={{ width: 0 }}
-                animate={{ width: '100%' }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.8,
-                  ease: 'easeOut',
-                }}
-                className="
-                  absolute
-                  bottom-[-5px]
-                  left-0
-                  h-[3px]
-                  rounded-full
-                  bg-gradient-to-r
-                  from-[#c4b5fd]
-                  via-[#7c3aed]
-                  to-[#f9a8d4]
-                "
-              />
-            </span>
-          </motion.h1>
-
-          {/* DESCRIPTION */}
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className="
-              mb-6
-              max-w-[535px]
-              text-[15px]
-              font-normal
-              leading-[1.55]
-              text-[#ccc3d8]
-              sm:text-base
-            "
-          >
-            Hi, I’m{' '}
-            <span className="font-semibold text-[#e3e0f7]">
-              Shourov
-            </span>{' '}
-            — a Product Designer specializing in UI design, in-depth UX research,
-            and crafting digital experiences that are both beautiful and highly functional.
-          </motion.p>
-
-          {/* CTA BUTTONS */}
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="
-              mb-6
-              flex
-              flex-wrap
-              items-center
-              gap-4
-            "
-          >
+          <div className="flex flex-wrap items-center gap-3.5">
             <motion.button
-              whileHover={{
-                scale: 1.03,
-                boxShadow: '0 0 30px rgba(124, 58, 237, 0.55)',
-              }}
+              type="button"
+              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={onExploreWork}
-              className="
-                flex
-                cursor-pointer
-                items-center
-                gap-2
-                rounded-full
-                bg-gradient-to-r
-                from-[#315cff]
-                to-[#b73cff]
-                px-7
-                py-3.5
-                text-sm
-                font-semibold
-                text-white
-                shadow-[0_0_20px_rgba(124,58,237,0.35)]
-                transition-all
-                duration-300
-                sm:text-base
-              "
+              className="glass-btn-dark inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-[13px] font-semibold text-[#F4F0EB] transition-all cursor-pointer"
             >
               <span>View My Work</span>
               <ArrowRight className="h-4 w-4" />
             </motion.button>
 
             <motion.button
-              whileHover={{
-                scale: 1.03,
-                backgroundColor: 'rgba(255,255,255,0.08)',
-              }}
+              type="button"
+              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              onClick={onContact}
-              className="
-                cursor-pointer
-                rounded-full
-                border
-                border-[#958da1]/30
-                bg-white/5
-                px-6
-                py-3.5
-                text-sm
-                font-semibold
-                text-[#e3e0f7]
-                backdrop-blur-md
-                transition-all
-                duration-200
-                sm:text-base
-              "
+              onClick={() => setIntroOpen(true)}
+              className="glass-btn-light inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[13px] font-semibold text-[#1A1D46] transition-all cursor-pointer"
             >
-              Get in Touch
+              <span className="glass-chip grid h-6 w-6 place-items-center rounded-full !border-[#C25982]/35 !bg-[#FBEAF0]/85 text-[#C25982]">
+                <Play className="ml-0.5 h-3 w-3 fill-current" />
+              </span>
+              <span>Watch Intro</span>
             </motion.button>
-          </motion.div>
+          </div>
+        </motion.div>
 
-          {/* STATISTICS */}
+        {/* Center Scroll Down Cue */}
+        <div className="relative z-20 -mt-2 mb-4 flex flex-col items-center justify-center">
+          <button
+            type="button"
+            onClick={onExploreWork}
+            aria-label="Scroll down to featured projects"
+            className="group flex flex-col items-center gap-1.5 text-[#3B3B5E] transition-colors hover:text-[#1A1D46] cursor-pointer focus:outline-none"
+          >
+            <span className="glass-chip grid h-8 w-8 place-items-center rounded-full transition-transform duration-300 group-hover:translate-y-0.5">
+              <ArrowDown className="h-3.5 w-3.5" />
+            </span>
+            <span className="text-[11px] font-medium tracking-wide text-[#3B3B5E]">Scroll Down</span>
+          </button>
+        </div>
 
+        {/* Category Filter Bar */}
+        <div id="services" className="relative z-20 flex justify-center">
+          <div
+            role="group"
+            aria-label="Filter featured projects by category"
+            className="glass-surface inline-grid w-full max-w-[430px] grid-cols-4 gap-1 rounded-full p-1.5"
+          >
+            {filters.map(({ value, label }) => {
+              const isActive = activeProjectFilter === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => {
+                    onProjectFilterChange(value);
+                    onExploreWork();
+                  }}
+                  className={`flex h-9 items-center justify-center rounded-full text-xs font-semibold transition-all duration-250 cursor-pointer ${
+                    isActive
+                      ? 'glass-btn-dark text-[#F4F0EB]'
+                      : 'text-[#3B3B5E] hover:bg-white/60 hover:text-[#1A1D46]'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Watch Intro Modal */}
+      <AnimatePresence>
+        {introOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.65 }}
-            className="
-              grid
-              w-full
-              max-w-[540px]
-              grid-cols-2
-              gap-8
-              border-t
-              border-white/10
-              pt-5
-            "
+            exit={{ opacity: 0 }}
+            onClick={() => setIntroOpen(false)}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1A1D46]/35 p-4 backdrop-blur-md"
           >
-            <div>
-              <div
-                className="
-                  font-mono
-                  text-2xl
-                  font-bold
-                  tracking-tight
-                  text-[#e3e0f7]
-                  sm:text-3xl
-                "
-              >
-                <AnimatedCounter key="2" value="2" duration={1200} />
-              </div>
-              <div
-                className="
-                  mt-1
-                  text-[10px]
-                  uppercase
-                  tracking-wider
-                  text-[#958da1]
-                  sm:text-xs
-                "
-              >
-                Years freelancing experience
-              </div>
-            </div>
-
-            <div>
-              <div
-                className="
-                  font-mono
-                  text-2xl
-                  font-bold
-                  tracking-tight
-                  text-[#d2bbff]
-                  sm:text-3xl
-                "
-              >
-                <AnimatedCounter key="1" value="1" duration={1400} />
-              </div>
-              <div
-                className="
-                  mt-1
-                  text-[10px]
-                  uppercase
-                  tracking-wider
-                  text-[#958da1]
-                  sm:text-xs
-                "
-              >
-                Year industry experience (almost)
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        {/* HANDWRITTEN DECORATIVE TEXT */}
-
-        <div
-          className="
-            pointer-events-none
-            absolute
-            right-[1%]
-            top-[50%]
-            z-20
-            hidden
-            rotate-[-6deg]
-            font-serif
-            text-[27px]
-            italic
-            leading-[0.9]
-            text-[#c5b3ff]
-            drop-shadow-[0_0_14px_rgba(124,58,237,0.55)]
-            xl:block
-          "
-        >
-          <span className="block">Better</span>
-          <span className="block pl-3">Experiences</span>
-          <span className="block pl-5">Smarter</span>
-          <span className="block pl-8">Websites</span>
-
-          <span
-            className="
-              mt-2
-              block
-              h-px
-              w-20
-              rotate-[-10deg]
-              bg-[#c5b3ff]
-            "
-          />
-        </div>
-
-        {/* OPPORTUNITY CARD */}
-
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.9 }}
-          className="
-            absolute
-            right-[30%]
-            top-[42%]
-            z-20
-            hidden
-            items-center
-            gap-3
-            rounded-2xl
-            border
-            border-[#5268a5]/50
-            bg-[#08132c]/75
-            px-4
-            py-3
-            backdrop-blur-xl
-            shadow-[0_12px_35px_rgba(0,0,0,0.35)]
-            xl:flex
-          "
-        >
-          <span
-            className="
-              flex
-              h-9
-              w-9
-              shrink-0
-              items-center
-              justify-center
-              rounded-full
-              bg-[#19c5c3]
-              text-[#071126]
-            "
-          >
-            <Mail className="h-4 w-4" />
-          </span>
-
-          <span>
-            <span className="block text-[10px] text-[#aeb7d1]">
-              Available for
-            </span>
-            <span className="block text-sm font-semibold text-white">
-              UI/UX & CMS Projects
-            </span>
-          </span>
-
-          <ArrowUpRight className="h-4 w-4 text-[#aeb7d1]" />
-        </motion.div>
-
-        {/* =====================================================
-            SERVICE CARDS — UI/UX + CMS FOCUSED
-            ===================================================== */}
-
-        <div
-          className="
-            mt-10
-            grid
-            grid-cols-1
-            gap-5
-            sm:grid-cols-3
-            lg:mt-[34px]
-            lg:grid-cols-3
-          "
-        >
-          {services.map(
-            ({ id, icon: Icon, img, title, text }, index) => (
-              <motion.div
-                key={title}
-                onClick={() => onServiceClick(id)}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.45,
-                  delay: 0.35 + index * 0.08,
-                }}
-                whileHover={{
-                  y: -4,
-                  borderColor: 'rgba(124,58,237,0.45)',
-                  transition: { duration: 0.2 },
-                }}
-                className="
-                  group
-                  relative
-                  cursor-pointer
-                  overflow-hidden
-                  rounded-[22px]
-                  border
-                  border-[#7b8fc7]/25
-                  bg-[#071126]
-                  transition-all
-                  duration-300
-                  hover:border-[#a878ff]/55
-                  hover:shadow-[0_18px_45px_rgba(7,12,34,0.42)]
-                  min-h-[190px]
-                "
-              >
-                {/* Right-aligned Background Image */}
-                <div className="absolute inset-y-0 right-0 w-[65%] sm:w-[60%] overflow-hidden">
-                  {img && (
-                    <img 
-                      src={img} 
-                      alt={title} 
-                      className="h-full w-full object-cover object-center opacity-70 transition-all duration-700 group-hover:scale-110 group-hover:opacity-100" 
-                    />
-                  )}
-                  {/* Blend gradients so text is readable */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#071126] via-[#071126]/70 to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071126]/80 via-transparent to-transparent" />
-                </div>
-
-                {/* Content Overlay */}
-                <div className="relative z-10 p-6 flex flex-col h-full justify-between">
-                  <div className="flex items-start justify-between mb-8">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#a878ff]/25 bg-[#a878ff]/10 text-[#cbb8ff] backdrop-blur-md">
-                      <Icon className="h-5 w-5" />
-                    </span>
-
-                    <div className="h-8 w-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 transition-colors group-hover:bg-[#7c3aed]/50 shrink-0 backdrop-blur-sm">
-                      <ArrowUpRight
-                        className="h-4 w-4 text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="mb-2 text-[18px] font-bold tracking-tight text-[#e3e0f7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                      {title}
-                    </h3>
-                    <p className="max-w-[90%] sm:max-w-[80%] text-[13px] leading-relaxed text-[#ccc3d8] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                      {text}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            )
-          )}
-        </div>
-
-        {/* TOOLS & TECHNOLOGIES */}
-
-        <div
-          className="
-            mt-8
-            flex
-            flex-wrap
-            items-center
-            gap-2
-            border-t
-            border-white/10
-            pt-4
-            text-xs
-            text-[#aeb7d1]
-          "
-        >
-          <span className="mr-2 font-semibold uppercase tracking-[0.16em] text-[10px] text-[#c7c1d8]">
-            Tools & Platforms
-          </span>
-
-          {[
-            { name: 'Figma', accent: 'border-[#f58bba]/35 bg-[#f58bba]/[0.08] text-[#ffc2dc] hover:border-[#f58bba]/70 hover:bg-[#f58bba]/15', delay: 0 },
-            { name: 'Webflow', accent: 'border-[#36a8ff]/35 bg-[#36a8ff]/[0.08] text-[#9ed7ff] hover:border-[#36a8ff]/70 hover:bg-[#36a8ff]/15', delay: 0.08 },
-            { name: 'Wix', accent: 'border-[#f5d04c]/35 bg-[#f5d04c]/[0.08] text-[#ffe993] hover:border-[#f5d04c]/70 hover:bg-[#f5d04c]/15', delay: 0.16 },
-            { name: 'Squarespace', accent: 'border-[#c4b8ff]/35 bg-[#c4b8ff]/[0.08] text-[#e4deff] hover:border-[#c4b8ff]/70 hover:bg-[#c4b8ff]/15', delay: 0.24 },
-          ].map((tool) => (
-            <motion.span
-              key={tool.name}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.75 + tool.delay, duration: 0.45 }}
-              whileHover={{ y: -2, scale: 1.04 }}
-              className={`cursor-default rounded-full border px-3 py-1.5 text-[11px] font-semibold tracking-wide transition-colors duration-300 ${tool.accent}`}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="intro-modal-title"
+              className="glass-surface relative w-full max-w-lg overflow-hidden rounded-[2rem] p-6 sm:p-8"
             >
-              {tool.name}
-            </motion.span>
-          ))}
-        </div>
-      </div>
+              <button
+                type="button"
+                onClick={() => setIntroOpen(false)}
+                aria-label="Close introduction"
+                className="glass-chip absolute right-5 top-5 grid h-8 w-8 place-items-center rounded-full text-[#3B3B5E] transition-colors hover:text-[#1A1D46] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <span className="glass-chip mb-3 inline-flex items-center gap-1.5 rounded-full !bg-[#FBEAF0]/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#C25982]">
+                <Sparkles className="h-3 w-3" />
+                Quick Intro
+              </span>
+
+              <h2 id="intro-modal-title" className="text-2xl font-extrabold tracking-tight text-[#1A1D46]">
+                Hi, I&apos;m Shourov
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#5D5D73]">
+                I&apos;m a UI/UX Designer &amp; Front-End Developer from Dhaka, Bangladesh. I specialize in turning complex workflows—from sovereign enterprise AI platforms and mobile banking to healthcare products—into clear, human-centered interfaces.
+              </p>
+
+              <div className="glass-card-inner mt-5 grid grid-cols-3 gap-3 rounded-2xl p-4 text-center">
+                <div>
+                  <p className="text-lg font-extrabold text-[#1A1D46]">38+</p>
+                  <p className="text-[11px] text-[#5D5D73]">System Screens</p>
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold text-[#C25982]">UI/UX</p>
+                  <p className="text-[11px] text-[#5D5D73]">Product &amp; Systems</p>
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold text-[#1A1D46]">Full</p>
+                  <p className="text-[11px] text-[#5D5D73]">Design to Code</p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIntroOpen(false)}
+                  className="rounded-full px-4 py-2 text-xs font-semibold text-[#5D5D73] hover:text-[#1A1D46] cursor-pointer"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIntroOpen(false);
+                    onExploreWork();
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1A1D46] px-5 py-2.5 text-xs font-semibold text-[#F4F0EB] shadow-[0_8px_20px_rgba(26,29,70,0.2)] cursor-pointer"
+                >
+                  Explore Featured Work
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

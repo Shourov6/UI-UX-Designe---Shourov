@@ -1,317 +1,186 @@
 import React from 'react';
-import { User, Sparkles, Award, MapPin, Languages, GraduationCap, Briefcase, Mail, Phone, ExternalLink } from 'lucide-react';
-
-
+import { ArrowRight, Code2, Cpu, Globe, PenTool, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
-import { TiltCard } from './TiltCard';
-import { AnimatedCounter } from './AnimatedCounter';
 
-export const AboutSection: React.FC = () => {
-  const experiences = [
-    {
-      role: 'UI/UX Designer',
-      company: 'Neeramoy Digital Service Ltd.',
-      period: 'Jun 2026 – Present',
-      type: 'Full-time · Onsite',
-      typeColor: 'text-[#34d399] border-[#34d399]/40 bg-[#34d399]/10',
-      dotColor: 'bg-[#34d399] shadow-[0_0_8px_#34d399]',
-      bullets: [
-        'Designing user-centered interfaces for digital service products, from wireframes through high-fidelity Figma prototypes.',
-        'Collaborating with cross-functional teams to translate business and user requirements into intuitive, accessible layouts.',
-        'Maintaining visual and interaction consistency across web and CMS-based deliverables.',
-      ],
-    },
-    {
-      role: 'Full Stack Software Development Intern',
-      company: "O'Dell Tech",
-      period: 'Mar 2026 – May 2026',
-      type: 'Internship · Onsite',
-      typeColor: 'text-[#60a5fa] border-[#60a5fa]/40 bg-[#60a5fa]/10',
-      dotColor: 'bg-[#60a5fa] shadow-[0_0_8px_#60a5fa]',
-      bullets: [
-        'Led UI/UX design efforts for the development team, ensuring intuitive and user-friendly interfaces across web applications.',
-        'Converted UI/UX designs into responsive, accessible web interfaces and collaborated closely with developers on implementation.',
-      ],
-    },
-    {
-      role: 'Freelance UI/UX Designer & Web Developer',
-      company: 'Self-employed',
-      period: 'Jul 2024 – Mar 2026',
-      type: 'Freelance · Remote',
-      typeColor: 'text-[#f59e0b] border-[#f59e0b]/40 bg-[#f59e0b]/10',
-      dotColor: 'bg-[#f59e0b] shadow-[0_0_8px_#f59e0b]',
-      bullets: [
-        'Delivered end-to-end UI/UX design and Wix/Webflow development for clients across healthcare, education, and e-commerce sectors.',
-        'Managed client briefs, wireframes, prototypes, and production-ready responsive websites independently.',
-        'Built a strong portfolio of real-world projects demonstrating user research, visual design, and CMS development skills.',
-      ],
-    },
-    {
-      role: 'Data Analyst',
-      company: 'Center for Career Development (CCD), Green University of Bangladesh',
-      period: 'Jul 2025 – Mar 2026',
-      type: 'Part-time · Onsite',
-      typeColor: 'text-[#c084fc] border-[#c084fc]/40 bg-[#c084fc]/10',
-      dotColor: 'bg-[#c084fc] shadow-[0_0_8px_#c084fc]',
-      bullets: [
-        'Gathered and analyzed course curriculum data, ensuring accuracy and up-to-date academic records.',
-        'Maintained and updated academic databases, improving data consistency and accessibility for faculty and administrative teams.',
-        'Collaborated with faculty and staff to streamline curriculum management and support data-driven decisions.',
-      ],
-    },
-  ];
+interface AboutSectionProps {
+  onKnowMore: () => void;
+  onServiceClick?: (serviceId: 'ux-research' | 'ui-design' | 'product-design') => void;
+}
 
-  const corePhilosophy = [
+export const AboutSection: React.FC<AboutSectionProps> = ({ onKnowMore, onServiceClick }) => {
+  const capabilities = [
     {
-      title: 'Precision Token Architecture',
-      desc: 'Design tokens create a shared visual language that keeps every screen clear and consistent.',
+      title: 'UI/UX Design',
+      subtitle: 'User-Centered Design',
+      icon: PenTool,
+      serviceId: 'ui-design' as const,
     },
     {
-      title: 'Performance & 60fps Motion',
-      desc: 'Every micro-interaction should communicate state and orient the user without sacrificing speed.',
+      title: 'Web Development',
+      subtitle: 'Modern Web Tech',
+      icon: Code2,
+      serviceId: 'product-design' as const,
     },
     {
-      title: 'Accessible by Default',
-      desc: 'WCAG AA compliance, semantic hierarchy, and contrast ratios engineered into the foundation.',
+      title: 'CMS Solutions',
+      subtitle: 'Wix • Squarespace',
+      icon: Globe,
+      serviceId: 'ux-research' as const,
+    },
+    {
+      title: 'AI/ML Integration',
+      subtitle: 'Smart Solutions',
+      icon: Cpu,
+      serviceId: 'product-design' as const,
     },
   ];
 
   return (
-    <section id="about" aria-label="About Shourov" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
-        <div className="mb-12 text-left max-w-3xl">
+    <section id="about" aria-label="About Shourov" className="relative z-10 px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+      <div className="glass-surface relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] p-4 sm:p-5 lg:p-6">
+        {/* Soft blush accent wash inside the About frame */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(247,204,220,0.55)_0%,transparent_70%)] blur-xl"
+        />
+
+        <div className="relative grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-0">
+          {/* Creative Glassmorphic Portrait Stage */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1e1b4b]/60 border border-[#7c3aed]/40 text-[#d2bbff] text-xs font-semibold uppercase tracking-wider mb-3"
+            className="group/portrait relative flex items-end justify-center overflow-hidden rounded-[1.5rem] border border-white/85 bg-gradient-to-br from-[#FDE7EF] via-[#F7DCE8]/85 to-[#EFE8F6]/70 pt-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_14px_34px_rgba(26,29,70,0.07)] lg:col-span-4 lg:self-stretch"
           >
-            <User className="w-3.5 h-3.5 text-[#ffb0cd]" />
-            <span>Designer Profile</span>
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#e3e0f7] tracking-tight mb-6"
-          >
-            Designing experiences people understand and enjoy.
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-base sm:text-lg text-[#ccc3d8] leading-relaxed"
-          >
-            I’m Shourov, a Product Designer who creates intuitive interfaces and polished digital experiences,
-            alongside flexible CMS websites for brands that want to look good and stay easy to manage. My
-            approach brings together research, wireframing, prototyping, visual design, and careful iteration.
-          </motion.p>
-        </div>
+            {/* Animated ambient mesh glows */}
+            <div
+              aria-hidden="true"
+              className="animate-pulse-glow pointer-events-none absolute -left-10 -top-10 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(194,89,130,0.28)_0%,transparent_72%)] blur-xl"
+            />
+            <div
+              aria-hidden="true"
+              className="animate-pulse-glow pointer-events-none absolute -bottom-12 -right-8 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(26,29,70,0.16)_0%,rgba(181,109,134,0.18)_45%,transparent_74%)] blur-xl"
+            />
 
-        <div className="mb-16 grid grid-cols-1 gap-6 lg:grid-cols-[220px_1fr]">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative min-h-[250px] overflow-hidden rounded-3xl border border-[#7c3aed]/35 bg-[#121221]/80"
-          >
+            {/* Subtle architectural dot matrix */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-4 grid grid-cols-4 gap-2 opacity-35"
+            >
+              {Array.from({ length: 16 }).map((_, i) => (
+                <span key={i} className="h-[3px] w-[3px] rounded-full bg-[#8D6B82]" />
+              ))}
+            </div>
+
+            {/* Layered rotated glassmorphism backing cards */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-7 bottom-4 top-7 -rotate-3 rounded-[1.4rem] border border-white/75 bg-white/30 shadow-[0_8px_24px_rgba(26,29,70,0.05)] backdrop-blur-md transition-transform duration-500 group-hover/portrait:-rotate-6"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-8 bottom-3 top-9 rotate-2 rounded-[1.4rem] border border-white/85 bg-gradient-to-b from-white/55 via-white/25 to-[#FBE0EA]/35 shadow-[0_12px_30px_rgba(194,89,130,0.1)] backdrop-blur-lg transition-transform duration-500 group-hover/portrait:rotate-3"
+            />
+
+            {/* Concentric orbital halo rings behind portrait */}
+            <div
+              aria-hidden="true"
+              className="animate-spin-slow pointer-events-none absolute top-10 h-56 w-56 rounded-full border border-dashed border-[#C25982]/30"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-14 h-48 w-48 rounded-full border border-white/80 bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.68),rgba(251,224,234,0.22)_60%,transparent_78%)] shadow-[inset_0_0_24px_rgba(255,255,255,0.65)]"
+            />
+
+            {/* Floating 3D glass pearls & gem */}
+            <div aria-hidden="true" className="glass-orb animate-float-1 pointer-events-none absolute left-5 top-14 h-7 w-7" />
+            <div aria-hidden="true" className="glass-orb animate-float-2 pointer-events-none absolute right-6 bottom-20 h-9 w-9 opacity-90" />
+            <div aria-hidden="true" className="glass-gem animate-float-3 pointer-events-none absolute left-8 bottom-24 h-4 w-4 rotate-12" />
+
+            {/* Diagonal specular glass sheen on hover */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-y-10 -left-1/2 w-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-0 transition-all duration-700 group-hover/portrait:left-[120%] group-hover/portrait:opacity-100"
+            />
+
+            {/* Floating frosted glass status chip */}
+            <div className="pointer-events-none absolute left-3.5 top-3.5 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/65 px-2.5 py-1 text-[10px] font-semibold text-[#1A1D46] shadow-[0_6px_16px_rgba(26,29,70,0.08)] backdrop-blur-md">
+              <Sparkles className="h-3 w-3 text-[#C25982]" />
+              <span>Design &amp; Code</span>
+            </div>
+
+            {/* Shourov Portrait */}
             <img
-              src="https://i.imgur.com/3QTTSwi.png"
-              alt="Shourov, Product Designer"
-              className="h-full w-full object-cover object-[58%_18%]"
-              referrerPolicy="no-referrer"
+              src="/images/about-me.webp"
+              alt="Shourov"
               loading="lazy"
               decoding="async"
+              className="relative z-10 h-[255px] w-auto object-contain object-bottom mix-blend-multiply drop-shadow-[0_12px_22px_rgba(26,29,70,0.12)] transition-transform duration-500 group-hover/portrait:scale-[1.02] sm:h-[295px] lg:h-[315px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071126]/80 via-transparent to-transparent" />
+
+            {/* Bottom frosted gradient blend */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-[#FFFCF9]/55 to-transparent"
+            />
           </motion.div>
 
+          {/* Elevated White Glass Bio + Services Card */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="rounded-3xl border border-[#4a4455]/40 bg-[#121221]/80 p-6 backdrop-blur-xl sm:p-8"
-          >
-            <div className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-[#7c3aed]/40 bg-[#7c3aed]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#d2bbff]">
-                SHOUROV
-              </span>
-              <span className="text-sm font-medium text-[#ccc3d8]">Product Designer</span>
-            </div>
-            <div className="grid gap-5 text-sm text-[#ccc3d8] sm:grid-cols-2">
-              <div className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#d2bbff]" /><span>Mirpur-10, Dhaka, Bangladesh</span></div>
-              <div className="flex items-start gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#d2bbff]" /><span>asrshourov999@gmail.com</span></div>
-              <div className="flex items-start gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#d2bbff]" /><span>+8801705-249560</span></div>
-              <div className="flex items-start gap-3"><Languages className="mt-0.5 h-4 w-4 shrink-0 text-[#d2bbff]" /><span>English: High · Bangla: Native</span></div>
-              
-              <div className="flex items-start gap-3 sm:col-span-2">
-                <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#d2bbff]" />
-                <div className="flex flex-col gap-1.5">
-                  <span>B.Sc. in Computer Science & Engineering, Green University of Bangladesh (2022–2026)</span>
-                  <span className="text-[#958da1] text-xs">HSC (Science), Gazipur City College (2018–2020)</span>
-                  <span className="text-[#958da1] text-xs">SSC (Science), Pirojali Adarsha High School (2013–2018)</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 sm:col-span-2">
-                <Award className="mt-0.5 h-4 w-4 shrink-0 text-[#d2bbff]" />
-                <span>UI/UX Design training · CMS training in Wix and Webflow</span>
-              </div>
-
-              <div className="flex items-start gap-3 sm:col-span-2 pt-2 border-t border-white/5">
-                <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-[#d2bbff]" />
-                <div className="flex flex-wrap gap-4 font-medium">
-                  <a href="#" className="text-[#a7b4ff] hover:text-white hover:underline transition-colors">LinkedIn</a>
-                  <a href="#" className="text-[#a7b4ff] hover:text-white hover:underline transition-colors">GitHub</a>
-                  <a href="#" className="text-[#a7b4ff] hover:text-white hover:underline transition-colors">Behance</a>
-                </div>
-              </div>
-            </div>
-
-          </motion.div>
-        </div>
-
-        {/* Philosophy & Experience Callout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Philosophy Points */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-7 p-8 rounded-3xl bg-[#121221]/80 backdrop-blur-xl border border-[#4a4455]/40 flex flex-col justify-between"
+            className="glass-card-inner relative z-10 rounded-[1.6rem] p-6 sm:p-8 lg:col-span-8 lg:-ml-4"
           >
-            <div>
-              <div className="flex items-center gap-2 text-[#d2bbff] text-xs font-semibold uppercase tracking-wider mb-6">
-                <Sparkles className="w-4 h-4 text-[#ffb0cd]" />
-                <span>Foundational Methodology</span>
+            <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-7">
+              {/* Bio Column */}
+              <div className="flex-1">
+                <span className="glass-chip mb-3.5 inline-block rounded-full !bg-[#FBEAF0]/80 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#C25982]">
+                  About Me
+                </span>
+
+                <h2 className="mb-3.5 text-[26px] font-extrabold leading-[1.12] tracking-tight text-[#1A1D46] sm:text-[32px]">
+                  Designing experiences
+                  <br />
+                  that <span className="text-[#C25982]">matter.</span>
+                </h2>
+
+                <p className="mb-6 max-w-md text-[13px] leading-[1.65] text-[#5D5D73] sm:text-[13.5px]">
+                  I&apos;m Shourov, a UI/UX Designer and Developer based in Dhaka, Bangladesh. I turn user needs, business goals, and complex requirements into clear interfaces, accessible prototypes, and easy-to-manage websites.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={onKnowMore}
+                  className="glass-btn-dark inline-flex w-fit items-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-semibold text-[#F4F0EB] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C25982]"
+                >
+                  <span>Know More</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
               </div>
-              <div className="space-y-6">
-                {corePhilosophy.map((phil, i) => (
-                  <div key={phil.title} className="flex gap-4 group">
-                    <span className="w-8 h-8 rounded-xl bg-[#7c3aed]/20 text-[#d2bbff] font-mono text-sm font-bold flex items-center justify-center shrink-0 border border-[#7c3aed]/30 group-hover:scale-110 transition-transform">
-                      0{i + 1}
+
+              {/* Capabilities Stack */}
+              <div className="flex shrink-0 flex-col gap-2.5 border-t border-white/70 pt-5 lg:w-[242px] lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0 xl:w-[260px]">
+                {capabilities.map(({ title, subtitle, icon: Icon, serviceId }) => (
+                  <button
+                    key={title}
+                    type="button"
+                    onClick={() => onServiceClick?.(serviceId)}
+                    className="group flex items-center gap-3.5 rounded-2xl border border-white/75 bg-white/40 p-2 text-left shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(26,29,70,0.04)] backdrop-blur-md transition-all hover:border-white hover:bg-white/70 hover:shadow-[0_8px_20px_rgba(26,29,70,0.08)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C25982]/60"
+                  >
+                    <span className="glass-chip grid h-10 w-10 shrink-0 place-items-center rounded-full !border-white/90 !bg-[#FBEAF0]/85 text-[#C25982] transition-transform duration-200 group-hover:scale-105">
+                      <Icon className="h-4 w-4" />
                     </span>
-                    <div>
-                      <h4 className="text-base font-semibold text-[#e3e0f7] mb-1 group-hover:text-[#d2bbff] transition-colors">
-                        {phil.title}
-                      </h4>
-                      <p className="text-xs sm:text-sm text-[#ccc3d8] leading-relaxed">{phil.desc}</p>
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-bold leading-tight text-[#1A1D46]">{title}</p>
+                      <p className="mt-0.5 text-[11px] text-[#777589]">{subtitle}</p>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
           </motion.div>
-
-          {/* Quick Experience Bio Card */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-5 relative overflow-hidden rounded-3xl border border-[#7c3aed]/40 bg-[#121221] shadow-[0_15px_40px_rgba(124,58,237,0.15)] group transition-all duration-300 hover:border-[#a878ff]/60 hover:shadow-[0_20px_50px_rgba(124,58,237,0.3)] min-h-[300px]"
-          >
-            {/* Right-aligned Background Image */}
-            <div className="absolute inset-y-0 right-0 w-[70%] sm:w-[65%] overflow-hidden">
-              <img 
-                src="/images/anime/experience.jpg" 
-                alt="Experience Sensei" 
-                className="h-full w-full object-cover object-center opacity-60 transition-transform duration-700 group-hover:scale-110 group-hover:opacity-90" 
-              />
-              {/* Blend gradients */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#121221] via-[#121221]/80 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121221]/90 via-transparent to-transparent" />
-            </div>
-
-            {/* Content Overlay */}
-            <div className="relative z-10 p-8 h-full flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-8">
-                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#d2bbff] backdrop-blur-md">
-                    UI/UX focus
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#e3e0f7] mb-3 drop-shadow-md">Thoughtful by design</h3>
-                <p className="max-w-[90%] text-sm text-[#ccc3d8] leading-relaxed mb-8 font-normal drop-shadow-md">
-                  I turn complex requirements into calm, useful interfaces. Every flow, state, and edge case is
-                  considered early so people can move through a product with confidence.
-                </p>
-              </div>
-
-              <div className="space-y-4 pt-6 border-t border-white/10">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                  <span className="text-[#aeb7d1]">Preferred stack:</span>
-                  <span className="font-mono text-[#d2bbff]">Figma · Webflow · Wix · Squarespace</span>
-                </div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                  <span className="text-[#aeb7d1]">Time zone:</span>
-                  <span className="font-mono text-[#ccc3d8]">UTC+6 (Flexible US / EU overlap)</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
-
-        {/* Experience Timeline */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-8 rounded-3xl border border-[#4a4455]/40 bg-[#121221]/75 p-6 backdrop-blur-xl sm:p-8"
-        >
-          <div className="mb-7 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#d2bbff]">
-            <Briefcase className="h-4 w-4 text-[#ffb0cd]" />
-            <span>Professional Experience</span>
-          </div>
-
-          <div className="relative">
-            {/* Vertical timeline line */}
-            <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-[#7c3aed]/60 via-[#bf2076]/40 to-transparent hidden sm:block" />
-
-            <div className="space-y-8">
-              {experiences.map((exp, idx) => (
-                <motion.div
-                  key={exp.company + exp.period}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="sm:pl-8 relative"
-                >
-                  {/* Timeline dot */}
-                  <span className={`absolute left-0 top-1.5 w-3.5 h-3.5 rounded-full ${exp.dotColor} ring-2 ring-[#121221] hidden sm:block`} />
-
-                  <div className="rounded-2xl border border-[#4a4455]/35 bg-[#0e0d1c]/60 p-5 hover:border-[#7c3aed]/40 transition-colors duration-300">
-                    <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-                      <div>
-                        <h4 className="text-sm font-bold text-[#e3e0f7]">{exp.role}</h4>
-                        <p className="text-xs text-[#d2bbff] mt-0.5 font-medium">{exp.company}</p>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className={`text-[10px] font-semibold px-2.5 py-1 rounded-full border ${exp.typeColor}`}>
-                          {exp.type}
-                        </span>
-                        <span className="text-[10px] text-[#958da1] font-mono">{exp.period}</span>
-                      </div>
-                    </div>
-                    <ul className="space-y-1.5">
-                      {exp.bullets.map((b, bi) => (
-                        <li key={bi} className="text-xs text-[#958da1] leading-relaxed flex gap-2">
-                          <span className="mt-1.5 w-1 h-1 rounded-full bg-[#7c3aed]/60 shrink-0" />
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-
       </div>
     </section>
   );

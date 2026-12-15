@@ -6,46 +6,31 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="relative z-10 bg-[#0d0d1c] border-t border-[#4a4455]/30">
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col md:flex-row justify-between items-center gap-8">
-        {/* Brand & Copyright */}
-        <div className="flex flex-col items-center md:items-start gap-2">
-          <button
-            onClick={() => onNavigate('hero')}
-            className="text-xl font-bold text-[#e3e0f7] tracking-tight flex items-center gap-2 cursor-pointer focus:outline-none"
-          >
-            <span className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#7c3aed] to-[#3626ce] flex items-center justify-center text-white font-bold text-xs shadow-[0_0_10px_rgba(124,58,237,0.5)]">
-              S
-            </span>
-            <span>Shourov</span>
-          </button>
-          <p className="text-xs text-[#958da1] text-center md:text-left">
-            © 2026 Shourov · Product Designer
-          </p>
+    <footer className="footer-glass relative z-10 border-t border-white/80">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-6 py-6 sm:flex-row">
+        <button
+          onClick={() => onNavigate('hero')}
+          className="flex items-center gap-2.5 text-sm font-bold text-[#1A1D46] cursor-pointer focus:outline-none"
+        >
+          <span className="glass-btn-dark grid h-7 w-7 place-items-center rounded-full text-xs font-bold text-[#F4F0EB]">
+            S
+          </span>
+          <span>Shourov</span>
+        </button>
+
+        <div className="flex items-center gap-3 text-xs font-medium text-[#3B3B5E]">
+          <a href="https://github.com/asrshourov" target="_blank" rel="noreferrer" className="glass-chip rounded-full px-3.5 py-1.5 transition-all hover:-translate-y-0.5 hover:text-[#1A1D46]">
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/asr-shourov-6420912b8" target="_blank" rel="noreferrer" className="glass-chip rounded-full px-3.5 py-1.5 transition-all hover:-translate-y-0.5 hover:text-[#1A1D46]">
+            LinkedIn
+          </a>
+          <a href="https://www.behance.net/asrshourov" target="_blank" rel="noreferrer" className="glass-chip rounded-full px-3.5 py-1.5 transition-all hover:-translate-y-0.5 hover:text-[#1A1D46]">
+            Behance
+          </a>
         </div>
 
-        {/* Footer Quick Links */}
-        <div className="flex flex-wrap items-center justify-center gap-6">
-          <button
-            onClick={() => onNavigate('work')}
-            className="text-[#958da1] hover:text-[#e3e0f7] transition-colors duration-200 text-xs font-bold uppercase tracking-wider cursor-pointer"
-          >
-            Case Studies
-          </button>
-          <button
-            onClick={() => onNavigate('process')}
-            className="text-[#958da1] hover:text-[#e3e0f7] transition-colors duration-200 text-xs font-bold uppercase tracking-wider cursor-pointer"
-          >
-            Process
-          </button>
-
-          <button
-            onClick={() => onNavigate('about')}
-            className="text-[#958da1] hover:text-[#e3e0f7] transition-colors duration-200 text-xs font-bold uppercase tracking-wider cursor-pointer"
-          >
-            About
-          </button>
-        </div>
+        <p className="text-[11px] text-[#777589]">© 2026 Shourov. All rights reserved.</p>
       </div>
     </footer>
   );

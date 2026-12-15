@@ -74,6 +74,7 @@ export interface CaseStudy {
 }
 
 export type ProjectCategory = 'app' | 'website' | 'dashboard' | 'landing-page';
+export type HomeProjectFilter = 'all' | 'app' | 'website' | 'dashboard';
 
 export const categoryLabels: Record<ProjectCategory, string> = {
   app: 'App',

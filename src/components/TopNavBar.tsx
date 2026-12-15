@@ -1,29 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 
 interface TopNavBarProps {
   activeSection: string;
   onNavigate: (sectionId: string) => void;
-  onResumeClick?: () => void;
+  onResumeClick: () => void;
 }
 
 export const TopNavBar: React.FC<TopNavBarProps> = ({ activeSection, onNavigate, onResumeClick }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Scroll Progress Bar
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 64);
+      setScrolled(window.scrollY > 48);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -31,7 +24,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ activeSection, onNavigate,
   const navLinks = [
     { id: 'work', label: 'Work' },
     { id: 'about', label: 'About' },
-    { id: 'process', label: 'Process' },
+    { id: 'services', label: 'Services' },
+    { id: 'contact', label: 'Contact' },
   ];
 
   const handleLinkClick = (id: string) => {
@@ -41,156 +35,145 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ activeSection, onNavigate,
 
   const handleResumeClick = () => {
     setMobileMenuOpen(false);
-    onResumeClick?.();
+    onResumeClick();
   };
 
   return (
-    <>
-      {/* Top Neon Scroll Progress Indicator */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#7c3aed] via-[#d2bbff] to-[#ffb0cd] origin-left z-[60] shadow-[0_0_12px_rgba(124,58,237,0.8)]"
-        style={{ scaleX }}
-      />
-
-      <motion.header
-        id="main-nav"
-        initial={{ y: -60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 25 }}
-        className={`fixed left-1/2 top-4 z-50 -translate-x-1/2 transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? 'w-[min(92%,780px)]' : 'w-[min(94%,920px)]'
-          }`}
+    <motion.header
+      id="main-nav"
+      initial={{ y: -40, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 25 }}
+      className={`fixed left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        scrolled
+          ? 'top-4 w-[min(92%,720px)] px-0'
+          : 'top-3 w-full max-w-6xl px-4 sm:px-6 lg:px-8'
+      }`}
+    >
+      <nav
+        aria-label="Global Navigation"
+        className={`flex w-full items-center justify-between rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled
+            ? 'glass-pill scale-100 px-3.5 py-1.5'
+            : 'border border-transparent bg-transparent px-0 py-2 shadow-none backdrop-blur-none'
+        }`}
       >
-        <nav
-          aria-label="Global Navigation"
-          className={`flex w-full items-center justify-between rounded-full border transition-[padding,background-color,box-shadow,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled
-              ? 'border-white/15 bg-[#08132c]/72 px-3 py-2 shadow-[0_16px_45px_rgba(0,0,0,0.35)] backdrop-blur-2xl'
-              : 'border-transparent bg-transparent px-4 py-2.5 shadow-none backdrop-blur-0'
-            }`}
+        <motion.button
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
+          onClick={() => handleLinkClick('hero')}
+          className="flex items-center gap-2.5 text-base font-bold tracking-tight text-[#1A1D46] cursor-pointer focus:outline-none"
         >
-          {/* Brand Logo / Monogram with subtle 3D spin on hover */}
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => handleLinkClick('hero')}
-            className="text-lg font-bold text-[#e3e0f7] tracking-tight flex items-center gap-2.5 group cursor-pointer focus:outline-none"
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#1A1D46] text-xs font-bold text-[#F4F0EB]">
+            S
+          </span>
+          <span className="text-[0.95rem] font-bold">Shourov</span>
+        </motion.button>
+
+        {/* Desktop Navigation Links */}
+        <div className="relative hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <button
+                key={link.id}
+                onClick={() => handleLinkClick(link.id)}
+                className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 focus:outline-none cursor-pointer ${
+                  isActive ? 'text-[#1A1D46] font-semibold' : 'text-[#5D5D73] hover:text-[#1A1D46]'
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavIndicator"
+                    className="absolute bottom-0.5 left-4 right-4 h-[2px] rounded-full bg-[#C25982]/70"
+                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                  />
+                )}
+              </button>
+            );
+          })}
+          <button
+            onClick={handleResumeClick}
+            className="relative rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#5D5D73] transition-colors duration-200 hover:text-[#1A1D46] focus:outline-none cursor-pointer"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-tr from-[#7c3aed] to-[#3626ce] text-sm font-bold text-white shadow-[0_0_12px_rgba(124,58,237,0.6)] transition-all duration-300 group-hover:shadow-[0_0_18px_rgba(210,187,255,0.8)]">
-              S
-            </span>
-            <span className="font-semibold text-[0.95rem] sm:text-base">Shourov</span>
+            Resume
+          </button>
+        </div>
+
+        {/* Trailing Actions */}
+        <div className="flex items-center gap-2">
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => handleLinkClick('contact')}
+            className="glass-btn-dark hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-[#F4F0EB] transition-all duration-200 sm:inline-flex cursor-pointer"
+          >
+            <span>Let&apos;s Talk</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </motion.button>
 
-          {/* Desktop Navigation Links */}
-          <div className="relative hidden items-center gap-1 md:flex">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <button
-                  key={link.id}
-                  onClick={() => handleLinkClick(link.id)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-[0.85rem] font-medium transition-colors duration-200 focus:outline-none cursor-pointer ${isActive ? 'text-[#e3e0f7] font-semibold' : 'text-[#958da1] hover:text-[#e3e0f7]'
-                    }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavIndicator"
-                      className="absolute -bottom-1 left-3 right-3 h-0.5 rounded-full bg-[#d2bbff] shadow-[0_0_10px_#d2bbff]"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-            {/* Resume nav link */}
-            <button
-              onClick={handleResumeClick}
-              className="relative rounded-full px-3.5 py-1.5 text-[0.85rem] font-medium text-[#958da1] hover:text-[#e3e0f7] transition-colors duration-200 focus:outline-none cursor-pointer"
-            >
-              Résumé
-            </button>
-          </div>
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            onClick={() => handleLinkClick('contact')}
+            className="glass-btn-dark flex h-8 w-8 items-center justify-center rounded-full text-[#F4F0EB] sm:hidden cursor-pointer"
+            aria-label="Contact"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </motion.button>
 
-          {/* Trailing Actions */}
-          <div className="flex items-center gap-2">
-            <motion.button
-              whileHover={{ scale: 1.04, filter: 'brightness(1.1)' }}
-              whileTap={{ scale: 0.96 }}
-              onClick={() => handleLinkClick('contact')}
-              className="ml-2 hidden items-center gap-1.5 rounded-full bg-[#7c3aed] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_15px_rgba(124,58,237,0.4)] transition-all duration-200 hover:shadow-[0_0_22px_rgba(168,85,247,0.6)] sm:inline-flex"
-            >
-              <span>Get in Touch</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </motion.button>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="rounded-full p-1.5 text-[#3B3B5E] hover:text-[#1A1D46] focus:outline-none md:hidden"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
 
-            {/* Mobile contact icon */}
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => handleLinkClick('contact')}
-              className="sm:hidden w-8 h-8 rounded-full bg-[#7c3aed] text-white flex items-center justify-center shadow-[0_0_10px_rgba(124,58,237,0.5)] cursor-pointer"
-              aria-label="Contact"
-            >
-              <ArrowRight className="w-4 h-4" />
-            </motion.button>
-
-            {/* Mobile Hamburger Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 rounded-full text-[#ccc3d8] hover:text-white focus:outline-none"
-              aria-label="Toggle Menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </nav>
-
-        {/* Mobile Drawer with smooth animation */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden px-6 pt-2 pb-6 border-t border-white/10 rounded-b-3xl bg-[#121221]/95 backdrop-blur-2xl flex flex-col gap-3"
-            >
-              {navLinks.map((link, index) => (
-                <motion.button
-                  key={link.id}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -12 }}
-                  transition={{ delay: index * 0.04 }}
-                  onClick={() => handleLinkClick(link.id)}
-                  className={`text-left py-2 px-3 rounded-xl text-sm font-medium transition-all ${activeSection === link.id
-                      ? 'bg-[#7c3aed]/20 text-[#d2bbff] font-semibold border border-[#7c3aed]/30'
-                      : 'text-[#ccc3d8] hover:bg-white/5'
-                    }`}
-                >
-                  {link.label}
-                </motion.button>
-              ))}
-              {/* Resume – mobile */}
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="glass-surface mt-2 flex flex-col gap-2 rounded-3xl px-5 py-4 md:hidden"
+          >
+            {navLinks.map((link, index) => (
               <motion.button
+                key={link.id}
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -12 }}
-                transition={{ delay: navLinks.length * 0.04 }}
-                onClick={handleResumeClick}
-                className="text-left py-2 px-3 rounded-xl text-sm font-medium text-[#d2bbff] bg-[#7c3aed]/10 border border-[#7c3aed]/25 hover:bg-[#7c3aed]/20 transition-all"
+                transition={{ delay: index * 0.04 }}
+                onClick={() => handleLinkClick(link.id)}
+                className={`rounded-xl px-3 py-2 text-left text-sm font-medium transition-all ${
+                  activeSection === link.id
+                    ? 'border border-[#C25982]/30 bg-[#FBEAF0] font-semibold text-[#1A1D46]'
+                    : 'text-[#3B3B5E] hover:bg-[#1A1D46]/5'
+                }`}
               >
-                Résumé
+                {link.label}
               </motion.button>
-              <button
-                onClick={() => handleLinkClick('contact')}
-                className="w-full mt-2 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#3626ce] text-white text-center text-sm font-semibold flex items-center justify-center gap-2"
-              >
-                <ArrowRight className="w-4 h-4" />
-                <span>Get in Touch</span>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.header>
-    </>
+            ))}
+            <button
+              onClick={handleResumeClick}
+              className="rounded-xl px-3 py-2 text-left text-sm font-medium text-[#3B3B5E] transition-all hover:bg-[#1A1D46]/5"
+            >
+              Resume
+            </button>
+            <button
+              onClick={() => handleLinkClick('contact')}
+              className="glass-btn-dark mt-1 flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-center text-sm font-semibold text-[#F4F0EB]"
+            >
+              <span>Let&apos;s Talk</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };

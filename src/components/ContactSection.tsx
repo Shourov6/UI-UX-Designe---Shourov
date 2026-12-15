@@ -1,77 +1,55 @@
-import React, { useState } from 'react';
-import { Mail, CheckCircle2, Copy, Phone, MapPin } from 'lucide-react';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export const ContactSection: React.FC = () => {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('asrshourov999@gmail.com');
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
-  };
-
   return (
-    <section id="contact" aria-label="Contact Information" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10">
-      <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-col items-center w-full"
+    <section id="contact" aria-label="Contact Information" className="relative z-10 px-4 pb-14 pt-2 sm:px-6 lg:px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="contact-glass glass-surface group relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 overflow-hidden rounded-[2rem] px-6 py-8 sm:flex-row sm:items-center sm:px-10 md:px-12"
+      >
+        {/* Soft pink layered wave curves on the right side */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 600 220"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-[72%] opacity-80"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1e1b4b]/60 border border-[#7c3aed]/40 text-[#d2bbff] text-xs font-semibold uppercase tracking-wider mb-4">
-            <Mail className="w-3.5 h-3.5 text-[#ffb0cd]" />
-            <span>Let's Talk</span>
-          </div>
+          <defs>
+            <linearGradient id="ctaWave1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F8DCE7" stopOpacity="0.1" />
+              <stop offset="55%" stopColor="#F5C9DA" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#F2B8CE" stopOpacity="0.62" />
+            </linearGradient>
+            <linearGradient id="ctaWave2" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FFF5F8" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#F8D2E0" stopOpacity="0.55" />
+            </linearGradient>
+          </defs>
+          <path d="M120,220 C240,120 380,40 600,0 L600,220 Z" fill="url(#ctaWave1)" />
+          <path d="M250,220 C340,150 470,110 600,125 L600,220 Z" fill="url(#ctaWave2)" />
+        </svg>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#e3e0f7] tracking-tight mb-4">
-            Let’s create together.
+        <div className="relative z-10 flex items-center gap-4 sm:gap-5">
+          <span aria-hidden="true" className="h-12 w-[2px] shrink-0 rounded-full bg-[#C25982]/60" />
+          <h2 className="text-[26px] font-extrabold leading-[1.12] tracking-tight text-[#1A1D46] sm:text-[32px]">
+            Let&apos;s create something
+            <br />
+            great <span className="text-[#C25982]">together.</span>
           </h2>
+        </div>
 
-          <p className="text-sm sm:text-base text-[#ccc3d8] leading-relaxed mb-10 font-normal max-w-xl text-center">
-            I’m available for UI/UX design projects and CMS website work, from early ideas to polished,
-            easy-to-manage experiences.
-          </p>
-
-          {/* Quick Email Pill */}
-          <div className="p-6 rounded-2xl bg-[#121221]/90 border border-[#4a4455]/40 mb-10 backdrop-blur-xl w-full max-w-md shadow-xl hover:shadow-[0_0_30px_rgba(124,58,237,0.15)] transition-shadow">
-            <div className="text-xs text-[#958da1] uppercase tracking-wider mb-4 font-medium">
-              Direct Inquiries
-            </div>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <a
-                href="mailto:asrshourov999@gmail.com"
-                className="font-mono text-sm sm:text-lg font-semibold text-[#d2bbff] hover:underline truncate"
-              >
-                asrshourov999@gmail.com
-              </a>
-
-              <button
-                onClick={handleCopyEmail}
-                className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-[#ccc3d8] hover:text-white border border-white/10 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
-              >
-                {copiedEmail ? (
-                  <>
-                    <CheckCircle2 className="w-4 h-4 text-[#34d399]" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-sm text-[#ccc3d8]">
-            <div className="flex items-center gap-3"><Phone className="h-5 w-5 text-[#d2bbff]" /><span>01705-249560</span></div>
-            <div className="flex items-center gap-3"><MapPin className="h-5 w-5 text-[#d2bbff]" /><span>Dhaka, Bangladesh</span></div>
-          </div>
-        </motion.div>
-      </div>
+        <a
+          href="mailto:asrshourov999@gmail.com"
+          className="glass-btn-dark group relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-6 py-3 text-xs font-semibold text-[#F4F0EB] transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C25982] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFCF8]"
+        >
+          <span>Get in Touch</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+        </a>
+      </motion.div>
     </section>
   );
 };

@@ -26,11 +26,11 @@ const marqueeItems = [...skillsAndTools, ...skillsAndTools, ...skillsAndTools, .
 
 export const ToolkitSection: React.FC = () => {
   return (
-    <section id="toolkit" aria-label="Skills and Tools Marquee" className="py-6 border-y border-[#4a4455]/30 bg-[#0d0d1c]/80 relative z-10 overflow-hidden flex items-center">
+    <section id="toolkit" aria-label="Skills and Tools Marquee" className="py-6 border-y border-[#D5B0B0]/30 bg-[#EFE8E2]/80 relative z-10 overflow-hidden flex items-center">
       
       {/* Fade edges */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-[#121221] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[#121221] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-[#F4F0EB] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[#F4F0EB] to-transparent z-10 pointer-events-none" />
 
       <div className="flex w-max animate-marquee items-center gap-4 md:gap-6 pl-4 md:pl-6 hover:pause" aria-hidden="true">
         {marqueeItems.map((item, idx) => (
@@ -38,14 +38,14 @@ export const ToolkitSection: React.FC = () => {
             key={idx}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-full border whitespace-nowrap transition-colors cursor-default ${
               item.type === 'skill'
-                ? 'border-[#7c3aed]/30 bg-[#7c3aed]/[0.08] text-[#ccc3d8] hover:border-[#7c3aed]/60'
-                : 'border-[#3626ce]/40 bg-[#3626ce]/[0.1] text-[#e3e0f7] hover:border-[#3626ce]/70'
+                ? 'border-[#B56D86]/30 bg-[#1A1D46]/[0.08] text-[#3B3B5E] hover:border-[#B56D86]/60'
+                : 'border-[#1A1D46]/40 bg-[#1A1D46]/[0.1] text-[#1A1D46] hover:border-[#1A1D46]/70'
             }`}
           >
             {item.type === 'skill' ? (
-              <Sparkles className="w-3.5 h-3.5 text-[#ffb0cd]" aria-hidden="true" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D5B0B0]" aria-hidden="true" />
             ) : (
-              <Terminal className="w-3.5 h-3.5 text-[#d2bbff]" aria-hidden="true" />
+              <Terminal className="w-3.5 h-3.5 text-[#3B3B5E]" aria-hidden="true" />
             )}
             <span className="text-sm font-medium">{item.name}</span>
           </div>

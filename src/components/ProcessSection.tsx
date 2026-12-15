@@ -64,22 +64,22 @@ export const ProcessSection: React.FC = () => {
             viewport={{ once: true }}
             src="/images/anime/process.jpg" 
             alt="Process Strategy Ninja" 
-            className="w-24 h-24 sm:w-28 sm:h-28 rounded-full mx-auto mb-6 border-2 border-[#7c3aed]/40 object-cover shadow-[0_0_25px_rgba(124,58,237,0.25)]" 
+            className="w-24 h-24 sm:w-28 sm:h-28 rounded-full mx-auto mb-6 border-2 border-[#B56D86]/40 object-cover shadow-[0_0_25px_rgba(181, 109, 134,0.25)]"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1e1b4b]/60 border border-[#7c3aed]/40 text-[#d2bbff] text-xs font-semibold uppercase tracking-wider mb-4"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBDAD7]/60 border border-[#B56D86]/40 text-[#3B3B5E] text-xs font-semibold uppercase tracking-wider mb-4"
           >
-            <GitBranch className="w-3.5 h-3.5 text-[#ffb0cd]" />
+            <GitBranch className="w-3.5 h-3.5 text-[#D5B0B0]" />
             <span>Design Process</span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#e3e0f7] tracking-tight mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#1A1D46] tracking-tight mb-4"
           >
             From first idea to polished experience
           </motion.h2>
@@ -88,7 +88,7 @@ export const ProcessSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-base sm:text-lg text-[#ccc3d8]"
+            className="text-base sm:text-lg text-[#3B3B5E]"
           >
             A practical, collaborative process for turning real user needs into clear UI/UX and CMS experiences.
           </motion.p>
@@ -97,9 +97,9 @@ export const ProcessSection: React.FC = () => {
         {/* Process Step Timeline Grid */}
         <div ref={timelineRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
           {/* Connector glowing beam for desktop */}
-          <div className="hidden lg:block absolute top-1/2 left-8 right-8 h-[2px] -translate-y-8 bg-white/10 pointer-events-none z-0" />
+          <div className="hidden lg:block absolute top-1/2 left-8 right-8 h-[2px] -translate-y-8 bg-[#1A1D46]/10 pointer-events-none z-0" />
           <motion.div
-            className="hidden lg:block absolute top-1/2 left-8 right-8 h-[2px] -translate-y-8 origin-left bg-gradient-to-r from-[#7c3aed] via-[#d2bbff] to-[#bf2076] shadow-[0_0_12px_rgba(210,187,255,0.7)] pointer-events-none z-0"
+            className="hidden lg:block absolute top-1/2 left-8 right-8 h-[2px] -translate-y-8 origin-left bg-gradient-to-r from-[#1A1D46] via-[#3B3B5E] to-[#bf2076] shadow-[0_0_12px_rgba(213, 176, 176,0.7)] pointer-events-none z-0"
             style={{ scaleX: timelineProgress }}
           />
 
@@ -116,10 +116,10 @@ export const ProcessSection: React.FC = () => {
               >
                 <TiltCard
                   maxTilt={8}
-                  className={`p-6 sm:p-7 rounded-3xl bg-[#121221]/85 backdrop-blur-xl border transition-all duration-300 h-full flex flex-col justify-between relative z-10 cursor-pointer ${
+                  className={`p-6 sm:p-7 rounded-3xl bg-[#F4F0EB]/85 backdrop-blur-xl border transition-all duration-300 h-full flex flex-col justify-between relative z-10 cursor-pointer ${
                     isSelected
-                      ? 'border-[#d2bbff] shadow-[0_15px_35px_-10px_rgba(124,58,237,0.4)]'
-                      : 'border-[#4a4455]/40 hover:border-[#7c3aed]/50'
+                      ? 'border-[#3B3B5E] shadow-[0_15px_35px_-10px_rgba(181, 109, 134,0.4)]'
+                      : 'border-[#D5B0B0]/40 hover:border-[#B56D86]/50'
                   }`}
                 >
                   <div>
@@ -128,28 +128,28 @@ export const ProcessSection: React.FC = () => {
                       <span
                         className={`w-12 h-12 rounded-2xl flex items-center justify-center font-mono font-bold text-base transition-all duration-300 ${
                           isSelected
-                            ? 'bg-gradient-to-tr from-[#7c3aed] to-[#3626ce] text-white shadow-[0_0_20px_rgba(124,58,237,0.7)]'
-                            : 'bg-white/5 border border-white/10 text-[#d2bbff]'
+                            ? 'bg-gradient-to-tr from-[#1A1D46] to-[#3B3B5E] text-[#F4F0EB]'
+                            : 'bg-[#1A1D46]/5 border border-[#1A1D46]/10 text-[#3B3B5E]'
                         }`}
                       >
                         {step.step}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-[#e3e0f7] mb-2">{step.title}</h3>
-                    <p className="text-xs sm:text-sm text-[#ccc3d8] leading-relaxed mb-6 font-normal">
+                    <h3 className="text-xl font-bold text-[#1A1D46] mb-2">{step.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#3B3B5E] leading-relaxed mb-6 font-normal">
                       {step.description}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-white/10">
-                    <div className="text-[11px] font-semibold text-[#958da1] uppercase tracking-wider mb-2">
+                  <div className="pt-4 border-t border-[#1A1D46]/10">
+                    <div className="text-[11px] font-semibold text-[#777589] uppercase tracking-wider mb-2">
                       Key Artifacts:
                     </div>
                     <ul className="space-y-1.5">
                       {step.artifacts.map((art) => (
-                        <li key={art} className="text-xs text-[#ccc3d8] flex items-center gap-2 font-mono">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#d2bbff]" />
+                        <li key={art} className="text-xs text-[#3B3B5E] flex items-center gap-2 font-mono">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#3B3B5E]" />
                           <span>{art}</span>
                         </li>
                       ))}

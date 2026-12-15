@@ -73,7 +73,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
         <div
           className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 rounded-inherit"
           style={{
-            background: `radial-gradient(circle 350px at ${mousePos.x}px ${mousePos.y}px, rgba(168, 85, 247, 0.18), rgba(124, 58, 237, 0.08) 40%, transparent 80%)`,
+            background: `radial-gradient(circle 350px at ${mousePos.x}px ${mousePos.y}px, rgba(213, 176, 176, 0.2), rgba(181, 109, 134, 0.08) 40%, transparent 80%)`,
           }}
         />
       )}
@@ -81,7 +81,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
       {/* Subtle iridescent border rim reflection */}
       {isHovered && (
         <div
-          className="pointer-events-none absolute inset-0 z-20 rounded-inherit border border-[#d2bbff]/30 shadow-[0_0_30px_rgba(124,58,237,0.2)]"
+          className="pointer-events-none absolute inset-0 z-20 rounded-inherit border border-[#3B3B5E]/30 shadow-[0_0_30px_rgba(181, 109, 134,0.2)]"
         />
       )}
 
