@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from 'motion/react';
 
 const DotGrid: React.FC<{ cols?: number; rows?: number; className?: string }> = ({
   cols = 4,
@@ -19,26 +19,29 @@ const DotGrid: React.FC<{ cols?: number; rows?: number; className?: string }> = 
 
 export const AmbientBackdrop: React.FC = () => {
   const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    restDelta: 0.0005,
+    stiffness: 260,
+    damping: 32,
+    mass: 0.3,
+  });
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, {
+    stiffness: 220,
+    damping: 30,
+    mass: 0.4,
   });
 
-  // Aurora washes parallax
-  const washTopLeftY = useTransform(smoothProgress, [0, 1], [0, -140]);
-  const washTopRightY = useTransform(smoothProgress, [0, 1], [0, 150]);
-  const washMidY = useTransform(smoothProgress, [0, 1], [0, -190]);
-  const washBottomY = useTransform(smoothProgress, [0, 1], [0, -120]);
+  // Velocity-reactive stretch & tilt so side orbs feel fluid when scrolling
+  const orbStretch = useTransform(smoothVelocity, [-1800, 0, 1800], [1.1, 1, 1.1]);
+  const dotSkew = useTransform(smoothVelocity, [-1800, 0, 1800], [-3, 0, 3]);
 
-  // Side dot-grid parallax
+  // Smooth spring-damped GPU parallax for lightweight side decorations
   const dotTopLeftY = useTransform(smoothProgress, [0, 1], [0, -170]);
   const dotTopRightY = useTransform(smoothProgress, [0, 1], [0, 150]);
   const dotMidLeftY = useTransform(smoothProgress, [0, 1], [40, -180]);
   const dotBottomRightY = useTransform(smoothProgress, [0, 1], [60, -140]);
 
-  // Side glass orbs & prisms parallax + rotation
   const orbTopCenterY = useTransform(smoothProgress, [0, 1], [0, -120]);
   const orbTopRightY = useTransform(smoothProgress, [0, 1], [0, 190]);
   const orbTopRightX = useTransform(smoothProgress, [0, 1], [0, -18]);
@@ -52,39 +55,20 @@ export const AmbientBackdrop: React.FC = () => {
   const orbBottomRightY = useTransform(smoothProgress, [0, 1], [40, -165]);
   const orbBottomRightX = useTransform(smoothProgress, [0, 1], [0, -14]);
 
-  // Sparkles parallax + spin
   const sparkleTopY = useTransform(smoothProgress, [0, 1], [0, 130]);
   const sparkleTopRotate = useTransform(smoothProgress, [0, 1], [0, 180]);
   const sparkleBottomY = useTransform(smoothProgress, [0, 1], [20, -150]);
   const sparkleBottomRotate = useTransform(smoothProgress, [0, 1], [0, -180]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Layered soft pastel aurora washes shifting smoothly on scroll */}
-      <motion.div
-        style={reduceMotion ? undefined : { y: washTopLeftY }}
-        className="absolute -left-28 -top-24 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(244,190,212,0.58)_0%,rgba(244,198,214,0.2)_52%,transparent_76%)] blur-2xl will-change-transform"
-      />
-      <motion.div
-        style={reduceMotion ? undefined : { y: washTopRightY }}
-        className="absolute -right-24 top-[10%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(232,188,214,0.44)_0%,rgba(213,176,192,0.16)_52%,transparent_76%)] blur-2xl will-change-transform"
-      />
-      <motion.div
-        style={reduceMotion ? undefined : { y: washMidY }}
-        className="absolute left-[22%] top-[34%] h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(250,214,226,0.42)_0%,rgba(232,220,248,0.2)_52%,transparent_76%)] blur-3xl will-change-transform"
-      />
-      <motion.div
-        style={reduceMotion ? undefined : { y: washMidY }}
-        className="absolute -left-20 top-[52%] h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(242,202,218,0.46)_0%,transparent_72%)] blur-2xl will-change-transform"
-      />
-      <motion.div
-        style={reduceMotion ? undefined : { y: washBottomY }}
-        className="absolute right-[18%] top-[64%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(224,212,246,0.36)_0%,rgba(248,210,224,0.2)_54%,transparent_76%)] blur-3xl will-change-transform"
-      />
-      <motion.div
-        style={reduceMotion ? undefined : { y: washBottomY }}
-        className="absolute -bottom-24 -right-20 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(242,186,208,0.54)_0%,rgba(235,204,218,0.2)_52%,transparent_76%)] blur-2xl will-change-transform"
-      />
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden contain-layout">
+      {/* Smooth pastel radial washes without expensive CSS blur() filters */}
+      <div className="absolute -left-28 -top-24 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(244,190,212,0.52)_0%,rgba(244,198,214,0.18)_45%,transparent_72%)]" />
+      <div className="absolute -right-24 top-[8%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(232,188,214,0.38)_0%,rgba(213,176,192,0.14)_45%,transparent_72%)]" />
+      <div className="absolute left-[20%] top-[32%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(250,214,226,0.34)_0%,rgba(232,220,248,0.15)_48%,transparent_72%)]" />
+      <div className="absolute -left-20 top-[50%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(242,202,218,0.4)_0%,transparent_70%)]" />
+      <div className="absolute right-[16%] top-[62%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(224,212,246,0.3)_0%,rgba(248,210,224,0.16)_48%,transparent_72%)]" />
+      <div className="absolute -bottom-24 -right-20 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(242,186,208,0.48)_0%,rgba(235,204,218,0.16)_45%,transparent_72%)]" />
 
       {/* Subtle corner view-finder ticks */}
       <span className="absolute left-5 top-5 h-3.5 w-3.5 border-l border-t border-[#1A1D46]/18" />
@@ -94,78 +78,78 @@ export const AmbientBackdrop: React.FC = () => {
 
       {/* Scroll-reactive editorial dot matrices on side margins */}
       <motion.div
-        style={reduceMotion ? undefined : { y: dotTopLeftY }}
+        style={reduceMotion ? undefined : { y: dotTopLeftY, skewY: dotSkew }}
         className="hidden md:block absolute left-6 top-16 will-change-transform"
       >
         <DotGrid cols={4} rows={6} />
       </motion.div>
       <motion.div
-        style={reduceMotion ? undefined : { y: dotTopRightY }}
+        style={reduceMotion ? undefined : { y: dotTopRightY, skewY: dotSkew }}
         className="hidden lg:block absolute right-5 top-[15%] will-change-transform"
       >
         <DotGrid cols={4} rows={6} />
       </motion.div>
       <motion.div
-        style={reduceMotion ? undefined : { y: dotMidLeftY }}
+        style={reduceMotion ? undefined : { y: dotMidLeftY, skewY: dotSkew }}
         className="hidden lg:block absolute left-6 top-[53%] will-change-transform"
       >
         <DotGrid cols={4} rows={6} />
       </motion.div>
       <motion.div
-        style={reduceMotion ? undefined : { y: dotBottomRightY }}
+        style={reduceMotion ? undefined : { y: dotBottomRightY, skewY: dotSkew }}
         className="hidden lg:block absolute right-6 bottom-20 will-change-transform"
       >
         <DotGrid cols={4} rows={6} />
       </motion.div>
 
-      {/* Scroll-reactive translucent 3D pearl/glass spheres & prisms */}
+      {/* Scroll-reactive 3D pearl/glass spheres & prisms */}
       <motion.div
-        style={reduceMotion ? undefined : { y: orbTopCenterY }}
+        style={reduceMotion ? undefined : { y: orbTopCenterY, scaleY: orbStretch }}
         className="hidden sm:block absolute left-[48%] top-[76px] will-change-transform"
       >
-        <div className="glass-orb animate-float-1 h-6 w-6" />
+        <div className="glass-orb h-6 w-6" />
       </motion.div>
 
       <motion.div
-        style={reduceMotion ? undefined : { y: orbTopRightY, x: orbTopRightX }}
+        style={reduceMotion ? undefined : { y: orbTopRightY, x: orbTopRightX, scaleY: orbStretch }}
         className="hidden md:block absolute right-3 top-[22%] will-change-transform"
       >
-        <div className="glass-orb animate-float-2 h-12 w-12" />
+        <div className="glass-orb h-12 w-12" />
       </motion.div>
 
       <motion.div
         style={reduceMotion ? undefined : { y: gemMidRightY, rotate: gemMidRightRotate }}
         className="hidden lg:block absolute right-[3%] top-[32%] will-change-transform"
       >
-        <div className="glass-gem animate-float-3 h-5 w-5" />
+        <div className="glass-gem h-5 w-5" />
       </motion.div>
 
       <motion.div
-        style={reduceMotion ? undefined : { y: orbMidLeftY, x: orbMidLeftX }}
+        style={reduceMotion ? undefined : { y: orbMidLeftY, x: orbMidLeftX, scaleY: orbStretch }}
         className="hidden lg:block absolute left-[3%] top-[38%] will-change-transform"
       >
-        <div className="glass-orb animate-float-1 h-8 w-8" />
+        <div className="glass-orb h-8 w-8" />
       </motion.div>
 
       <motion.div
-        style={reduceMotion ? undefined : { y: orbMidRightY }}
+        style={reduceMotion ? undefined : { y: orbMidRightY, scaleY: orbStretch }}
         className="hidden lg:block absolute right-[2.5%] top-[53%] will-change-transform"
       >
-        <div className="glass-orb animate-float-1 h-10 w-10" />
+        <div className="glass-orb h-10 w-10" />
       </motion.div>
 
       <motion.div
         style={reduceMotion ? undefined : { y: gemBottomLeftY, rotate: gemBottomLeftRotate }}
         className="hidden lg:block absolute left-[4%] bottom-[26%] will-change-transform"
       >
-        <div className="glass-gem animate-float-2 h-6 w-6" />
+        <div className="glass-gem h-6 w-6" />
       </motion.div>
 
       <motion.div
-        style={reduceMotion ? undefined : { y: orbBottomRightY, x: orbBottomRightX }}
+        style={reduceMotion ? undefined : { y: orbBottomRightY, x: orbBottomRightX, scaleY: orbStretch }}
         className="hidden md:block absolute right-[6%] bottom-[17%] will-change-transform"
       >
-        <div className="glass-orb animate-float-2 h-12 w-12" />
+        <div className="glass-orb h-12 w-12" />
       </motion.div>
 
       {/* Scroll-reactive 4-point sparkle accents */}

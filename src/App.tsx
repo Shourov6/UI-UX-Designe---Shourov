@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { TopNavBar } from './components/TopNavBar';
 import { Hero } from './components/Hero';
@@ -26,6 +26,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedService, setSelectedService] = useState<'ux-research' | 'ui-design' | 'product-design' | null>(null);
   const [homeProjectFilter, setHomeProjectFilter] = useState<HomeProjectFilter>('all');
+  const lenisRef = useRef<Lenis | null>(null);
 
   // Handle Browser History & Initial URL query params
   useEffect(() => {
@@ -84,7 +85,11 @@ export default function App() {
       setSelectedProject(null);
       setSelectedService(null);
     }
-    window.scrollTo(0, 0);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
 
     // Update history
     const state = { view, payload };
@@ -96,11 +101,13 @@ export default function App() {
     window.history.pushState(state, '', url);
   };
 
+  // Snappy smooth scroll via Lenis (lerp: 0.22 keeps wheel input responsive while smoothing steps)
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
 
-    const lenis = new Lenis({ lerp: 0.12, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.22, smoothWheel: true, wheelMultiplier: 1 });
+    lenisRef.current = lenis;
     let frame = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -111,37 +118,44 @@ export default function App() {
     return () => {
       cancelAnimationFrame(frame);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
-  // Track active section on scroll
+  // Track active section on scroll without layout thrashing
   useEffect(() => {
-    const sections = ['hero', 'services', 'work', 'about', 'contact'];
+    if (currentView !== 'home') return;
+    const sectionIds = ['hero', 'services', 'work', 'about', 'contact'];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
 
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 250;
+    if (elements.length === 0) return;
 
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
         }
-      }
-    };
+      },
+      { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] },
+    );
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [currentView]);
 
   const scrollToSection = (id: string) => {
     const target = document.getElementById(id);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { duration: 0.85 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -154,7 +168,6 @@ export default function App() {
   return (
     <div className="bg-[#F4F0EB] text-[#1A1D46] antialiased selection:bg-[#D5B0B0] selection:text-[#1A1D46] relative overflow-x-hidden min-h-screen">
       <AmbientBackdrop />
-      <div className="noise-overlay fixed inset-[-10%] pointer-events-none z-[1] opacity-[0.03]" />
 
       {/* Floating Top Navigation */}
       {currentView === 'home' && (

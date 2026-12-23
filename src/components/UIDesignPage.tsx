@@ -11,7 +11,7 @@ export const UIDesignPage: React.FC<UIDesignPageProps> = ({ onBack, onExploreUXR
   return (
     <div className="relative z-10 min-h-screen pb-24 text-[#1A1D46]">
       {/* Sticky Back Bar */}
-      <div className="sticky top-0 z-50 border-b border-white/80 bg-[#FFFCF9]/55 backdrop-blur-2xl">
+      <div className="sticky top-0 z-50 border-b border-white/80 bg-[#FFFCF9]/72 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <button
             onClick={onBack}

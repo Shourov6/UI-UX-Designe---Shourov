@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, Play, Sparkles, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import type { HomeProjectFilter } from '../data/projects';
 
 interface HeroProps {
@@ -15,6 +15,20 @@ export const Hero: React.FC<HeroProps> = ({
   onProjectFilterChange,
 }) => {
   const [introOpen, setIntroOpen] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 280, damping: 32, mass: 0.3 });
+
+  const portraitY = useTransform(smoothProgress, [0, 1], [0, 72]);
+  const portraitOpacity = useTransform(smoothProgress, [0, 0.9], [1, 0.3]);
+  const copyY = useTransform(smoothProgress, [0, 1], [0, -34]);
+  const copyOpacity = useTransform(smoothProgress, [0, 0.85], [1, 0.25]);
+  const cueOpacity = useTransform(smoothProgress, [0, 0.35], [1, 0]);
+  const cueY = useTransform(smoothProgress, [0, 0.35], [0, 12]);
 
   const filters: Array<{ value: HomeProjectFilter; label: string }> = [
     { value: 'all', label: 'All' },
@@ -34,12 +48,16 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-label="Introduction"
       className="relative overflow-hidden px-4 pb-6 pt-20 sm:px-6 lg:px-8 lg:pt-24"
     >
       {/* Portrait & Organic Geometric Backdrop Stage */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] mx-auto h-[620px] max-w-[1320px] overflow-hidden lg:h-[680px]">
+      <motion.div
+        style={reduceMotion ? undefined : { y: portraitY, opacity: portraitOpacity }}
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] mx-auto h-[620px] max-w-[1320px] overflow-hidden will-change-transform lg:h-[680px]"
+      >
         <img
           src="/images/hero-background.webp"
           alt=""
@@ -52,14 +70,15 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="absolute inset-y-0 left-0 w-[14%] bg-gradient-to-r from-[#F4F0EB] to-transparent" />
         <div className="absolute inset-y-0 right-0 w-[14%] bg-gradient-to-l from-[#F4F0EB] to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#F4F0EB] via-[#F4F0EB]/75 to-transparent" />
-      </div>
+      </motion.div>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65 }}
-          className="flex min-h-[430px] max-w-[540px] flex-col justify-center pb-10 pt-8 sm:min-h-[470px] lg:min-h-[520px] lg:pb-16"
+          style={reduceMotion ? undefined : { y: copyY, opacity: copyOpacity }}
+          className="flex min-h-[430px] max-w-[540px] flex-col justify-center pb-10 pt-8 will-change-transform sm:min-h-[470px] lg:min-h-[520px] lg:pb-16"
         >
           <h1 className="mb-5 max-w-[500px] text-[36px] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#1A1D46] sm:text-[46px] lg:text-[50px]">
             Shaping the future
@@ -101,7 +120,10 @@ export const Hero: React.FC<HeroProps> = ({
         </motion.div>
 
         {/* Center Scroll Down Cue */}
-        <div className="relative z-20 -mt-2 mb-4 flex flex-col items-center justify-center">
+        <motion.div
+          style={reduceMotion ? undefined : { opacity: cueOpacity, y: cueY }}
+          className="relative z-20 -mt-2 mb-4 flex flex-col items-center justify-center will-change-transform"
+        >
           <button
             type="button"
             onClick={onExploreWork}
@@ -113,7 +135,7 @@ export const Hero: React.FC<HeroProps> = ({
             </span>
             <span className="text-[11px] font-medium tracking-wide text-[#3B3B5E]">Scroll Down</span>
           </button>
-        </div>
+        </motion.div>
 
         {/* Category Filter Bar */}
         <div id="services" className="relative z-20 flex justify-center">

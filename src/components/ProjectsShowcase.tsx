@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { categoryLabels, projects, type HomeProjectFilter, type Project, type ProjectCategory } from '../data/projects';
 
 interface ProjectsShowcaseProps {
@@ -36,6 +36,12 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
 }) => {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory | 'all'>('all');
   const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const gridParallaxY = useTransform(scrollYProgress, [0, 1], [18, -14]);
   const isFeaturedView = limit !== undefined;
   const hasHomeCategoryFilter = isFeaturedView && homeCategoryFilter !== 'all';
   const displayedProjects = limit && !hasHomeCategoryFilter ? projects.slice(0, limit) : projects;
@@ -46,9 +52,15 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
       : displayedProjects;
 
   return (
-    <section id="work" aria-label="Projects showcase" className="relative z-10 px-4 pb-16 pt-10 sm:px-6 lg:px-8">
+    <section ref={sectionRef} id="work" aria-label="Projects showcase" className="relative z-10 px-4 pb-16 pt-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        >
           <div>
             <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C25982]">
               {isFeaturedView ? 'Featured Work' : 'Portfolio'}
@@ -76,7 +88,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           )}
-        </div>
+        </motion.div>
 
         {!isFeaturedView && (
           <div className="glass-surface mb-7 inline-flex flex-wrap gap-2 rounded-2xl p-2 sm:rounded-full" role="group" aria-label="Filter projects by category">
@@ -101,17 +113,20 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
           </div>
         )}
 
-        <div className={`grid gap-4 ${isFeaturedView ? 'featured-project-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' : 'projects-grid md:grid-cols-2 xl:grid-cols-3'}`}>
-          {filteredProjects.map((project) => {
+        <motion.div
+          style={reduceMotion ? undefined : { y: gridParallaxY }}
+          className={`grid gap-4 will-change-transform ${isFeaturedView ? 'featured-project-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' : 'projects-grid md:grid-cols-2 xl:grid-cols-3'}`}
+        >
+          {filteredProjects.map((project, index) => {
             const featuredIndex = projects.indexOf(project);
             const useFeaturedCopy = isFeaturedView && !hasHomeCategoryFilter;
             return (
               <motion.article
                 key={project.id}
-                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.42, delay: Math.min(featuredIndex * 0.04, 0.16) }}
+                transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24), ease: [0.22, 1, 0.36, 1] }}
                 role="button"
                 tabIndex={0}
                 onClick={() => onCaseStudy?.(project)}
@@ -151,7 +166,7 @@ export const ProjectsShowcase: React.FC<ProjectsShowcaseProps> = ({
               </motion.article>
             );
           })}
-        </div>
+        </motion.div>
 
         {onViewAll && (
           <div className="mt-8 flex justify-center">

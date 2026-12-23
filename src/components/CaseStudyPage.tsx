@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from 'motion/react';
 import {
   ArrowLeft,
   Briefcase,
@@ -27,13 +29,44 @@ interface CaseStudyPageProps {
   onBack: () => void;
 }
 
+const getLiveLabel = (url: string): string => {
+  if (url.includes('behance.net')) return 'View Live on Behance';
+  if (url.includes('figma.com')) return 'View Live on Figma';
+  return 'View Live Site';
+};
+
 export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack }) => {
   const cs = project.caseStudy;
+  const hasLiveLink = Boolean(project.link && project.link !== '#');
+  const reduceMotion = useReducedMotion();
+  const heroMediaRef = useRef<HTMLDivElement>(null);
+
+  const { scrollY, scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 260, damping: 32, mass: 0.3 });
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, { stiffness: 200, damping: 28, mass: 0.4 });
+  const liveBuoyancyY = useTransform(smoothVelocity, [-1600, 0, 1600], [-6, 0, 6]);
+
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroMediaRef,
+    offset: ['start end', 'end start'],
+  });
+  const heroImgY = useTransform(heroProgress, [0, 1], [-12, 18]);
+  const heroImgScale = useTransform(heroProgress, [0, 0.5, 1], [1.01, 1.03, 1.0]);
+
+  const sectionReveal = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 22 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.12 },
+        transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] as const },
+      };
 
   return (
     <div className="relative z-10 min-h-screen">
-      {/* Sticky Back Bar */}
-      <div className="sticky top-0 z-50 border-b border-white/80 bg-[#FFFCF9]/55 backdrop-blur-2xl">
+      {/* Sticky Back Bar + Smooth Scroll Progress */}
+      <div className="sticky top-0 z-50 border-b border-white/80 bg-[#FFFCF9]/72 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
           <button
             onClick={onBack}
@@ -51,6 +84,13 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
             </span>
           </div>
         </div>
+        {!reduceMotion && (
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: smoothProgress }}
+            className="h-[2px] w-full origin-left bg-gradient-to-r from-[#1A1D46] via-[#C25982] to-[#F49AC1] will-change-transform"
+          />
+        )}
       </div>
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
@@ -91,12 +131,16 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
             ))}
           </div>
 
-          {/* Hero Image */}
-          <div className="overflow-hidden rounded-2xl border border-[#B56D86]/20 shadow-[0_0_40px_rgba(181, 109, 134,0.15)]">
-            <img
+          {/* Hero Image with gentle scroll parallax */}
+          <div
+            ref={heroMediaRef}
+            className="overflow-hidden rounded-2xl border border-[#B56D86]/20 shadow-[0_0_40px_rgba(181, 109, 134,0.15)]"
+          >
+            <motion.img
+              style={reduceMotion ? undefined : { y: heroImgY, scale: heroImgScale }}
               src={project.image}
               alt={project.title}
-              className="w-full h-auto"
+              className="w-full h-auto will-change-transform"
               referrerPolicy="no-referrer"
               fetchPriority="high"
               decoding="sync"
@@ -106,21 +150,25 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
 
         {/* Quick Stats */}
         <section className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {cs.impactMetrics.map((metric) => (
-            <div
+          {cs.impactMetrics.map((metric, index) => (
+            <motion.div
               key={metric.label}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.42, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="glass-surface rounded-2xl p-6"
             >
               <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#C25982]">{metric.label}</p>
               <p className="mb-2 text-3xl font-extrabold text-[#1A1D46]">{metric.value}</p>
               <p className="text-sm text-[#5D5D73]">{metric.description}</p>
-            </div>
+            </motion.div>
           ))}
         </section>
 
         {/* Executive Summary (if available) */}
         {cs.executiveSummary && (
-          <section className="mb-16">
+          <motion.section {...sectionReveal} className="mb-16">
             <div className="mb-6 flex items-center gap-3">
               <div className="glass-chip flex h-10 w-10 items-center justify-center rounded-xl">
                 <ShieldCheck className="h-5 w-5 text-[#C25982]" />
@@ -134,11 +182,11 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
                 ))}
               </div>
             </div>
-          </section>
+          </motion.section>
         )}
 
         {/* Problem Statement */}
-        <section className="mb-16">
+        <motion.section {...sectionReveal} className="mb-16">
           <div className="mb-6 flex items-center gap-3">
             <div className="glass-chip flex h-10 w-10 items-center justify-center rounded-xl">
               <Target className="h-5 w-5 text-[#C25982]" />
@@ -152,10 +200,10 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Challenge Highlight */}
-        <section className="mb-16">
+        <motion.section {...sectionReveal} className="mb-16">
           <div className="glass-card-inner rounded-2xl p-6 sm:p-8">
             <div className="mb-3 flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-[#C25982]" />
@@ -163,7 +211,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
             </div>
             <p className="text-base leading-relaxed text-[#3B3B5E]">{cs.challenge}</p>
           </div>
-        </section>
+        </motion.section>
 
         {/* Core Visual Principles & Design Philosophy (if available) */}
         {cs.corePrinciples && cs.corePrinciples.length > 0 && (
@@ -340,7 +388,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
         )}
 
         {/* Solution */}
-        <section className="mb-16">
+        <motion.section {...sectionReveal} className="mb-16">
           <div className="mb-6 flex items-center gap-3">
             <div className="glass-chip flex h-10 w-10 items-center justify-center rounded-xl">
               <Lightbulb className="h-5 w-5 text-[#C25982]" />
@@ -360,10 +408,10 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Design Process */}
-        <section className="mb-16">
+        <motion.section {...sectionReveal} className="mb-16">
           <div className="mb-8 flex items-center gap-3">
             <div className="glass-chip flex h-10 w-10 items-center justify-center rounded-xl">
               <BookOpen className="h-5 w-5 text-[#C25982]" />
@@ -372,8 +420,12 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
           </div>
           <div className="space-y-6">
             {cs.processSteps.map((step, index) => (
-              <div
+              <motion.div
                 key={step.phase}
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.06, 0.18), ease: [0.22, 1, 0.36, 1] }}
                 className="glass-surface group relative rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
@@ -402,13 +454,13 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* User Flow Diagram */}
-        <section className="mb-16">
+        <motion.section {...sectionReveal} className="mb-16">
           <div className="mb-8 flex items-center gap-3">
             <div className="glass-chip flex h-10 w-10 items-center justify-center rounded-xl">
               <BarChart3 className="h-5 w-5 text-[#C25982]" />
@@ -472,7 +524,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
               </div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         {/* Impact & Cohesion Analysis (if available) */}
         {cs.impactCohesion && cs.impactCohesion.length > 0 && (
@@ -500,7 +552,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
         )}
 
         {/* Outcome */}
-        <section className="mb-16">
+        <motion.section {...sectionReveal} className="mb-16">
           <div className="mb-6 flex items-center gap-3">
             <div className="glass-chip flex h-10 w-10 items-center justify-center rounded-xl">
               <Zap className="h-5 w-5 text-[#C25982]" />
@@ -510,10 +562,10 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
           <div className="glass-surface rounded-2xl p-6 sm:p-8">
             <p className="text-lg font-semibold leading-relaxed text-[#C25982]">{cs.outcome}</p>
           </div>
-        </section>
+        </motion.section>
 
         {/* Lessons Learned */}
-        <section className="mb-16">
+        <motion.section {...sectionReveal} className="mb-16">
           <div className="mb-6 flex items-center gap-3">
             <div className="glass-chip flex h-10 w-10 items-center justify-center rounded-xl">
               <Lightbulb className="h-5 w-5 text-[#C25982]" />
@@ -523,11 +575,11 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
           <div className="glass-surface rounded-2xl p-6 sm:p-8">
             <p className="text-base leading-relaxed text-[#3B3B5E]">{cs.lessonsLearned}</p>
           </div>
-        </section>
+        </motion.section>
 
         {/* Conclusion (if available) */}
         {cs.conclusion && (
-          <section className="mb-16">
+          <motion.section {...sectionReveal} className="mb-16">
             <div className="glass-card-inner rounded-2xl p-6 sm:p-8">
               <div className="mb-3 flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[#C25982]" />
@@ -535,22 +587,22 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
               </div>
               <p className="text-base leading-relaxed text-[#1A1D46]">{cs.conclusion}</p>
             </div>
-          </section>
+          </motion.section>
         )}
 
         {/* CTA Footer */}
-        <section className="glass-surface rounded-3xl p-8 text-center sm:p-12">
+        <motion.section {...sectionReveal} className="glass-surface rounded-3xl p-8 text-center sm:p-12">
           <h3 className="mb-3 text-2xl font-bold text-[#1A1D46]">Interested in a similar project?</h3>
           <p className="mb-6 text-sm text-[#5D5D73]">Let's discuss how I can help bring your sovereign enterprise vision to life.</p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            {project.link && project.link !== '#' && (
+            {hasLiveLink && (
               <a
                 href={project.link}
                 target="_blank"
                 rel="noreferrer"
                 className="glass-btn-dark inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-[#F4F0EB] transition-all"
               >
-                <span>View Live on Behance</span>
+                <span>{getLiveLabel(project.link)}</span>
                 <ExternalLink className="h-4 w-4" />
               </a>
             )}
@@ -562,8 +614,110 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ project, onBack })
               <span>Back to Projects</span>
             </button>
           </div>
-        </section>
+        </motion.section>
       </div>
+
+      {/* Floating View Live Button (portaled to body so route-enter transform never traps fixed positioning) */}
+      {hasLiveLink &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.35, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            style={reduceMotion ? undefined : { y: liveBuoyancyY }}
+            className="group/live fixed bottom-7 right-5 z-50 will-change-transform sm:bottom-9 sm:right-8"
+          >
+            {/* Glowing River Wave Effect Underneath Button */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-4 left-1/2 -z-10 h-14 w-[240px] -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)] sm:w-[270px]"
+            >
+              {/* Luminous pulsing rose-pearl under-glow */}
+              <div className="animate-wave-glow absolute inset-x-3 bottom-0 h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(244,154,193,0.65),rgba(194,89,130,0.34)_48%,transparent_76%)] transition-opacity duration-300 group-hover/live:opacity-100" />
+              <div className="absolute inset-x-8 bottom-1 h-6 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.7),rgba(244,154,193,0.38)_55%,transparent_80%)]" />
+
+              {/* Back river swell with soft glow crest */}
+              <svg
+                viewBox="0 0 240 40"
+                preserveAspectRatio="none"
+                className="animate-river-wave-slow absolute bottom-1 left-0 h-9 w-[200%] opacity-85 transition-opacity duration-300 group-hover/live:opacity-100 will-change-transform"
+              >
+                <defs>
+                  <linearGradient id="riverWaveBack" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#E17BA6" stopOpacity="0.58" />
+                    <stop offset="100%" stopColor="#1A1D46" stopOpacity="0.16" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 18 Q 30 6 60 18 T 120 18 T 180 18 T 240 18 L 240 40 L 0 40 Z"
+                  fill="url(#riverWaveBack)"
+                />
+                <path
+                  d="M0 18 Q 30 6 60 18 T 120 18 T 180 18 T 240 18"
+                  fill="none"
+                  stroke="rgba(244,154,193,0.6)"
+                  strokeWidth="3.5"
+                />
+                <path
+                  d="M0 18 Q 30 6 60 18 T 120 18 T 180 18 T 240 18"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.82)"
+                  strokeWidth="1.2"
+                />
+              </svg>
+
+              {/* Front shimmering & glowing river current */}
+              <svg
+                viewBox="0 0 240 40"
+                preserveAspectRatio="none"
+                className="animate-river-wave absolute bottom-0 left-0 h-8 w-[200%] opacity-95 transition-opacity duration-300 group-hover/live:opacity-100 will-change-transform"
+              >
+                <defs>
+                  <linearGradient id="riverWaveFront" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#F8B0CF" stopOpacity="0.78" />
+                    <stop offset="60%" stopColor="#C25982" stopOpacity="0.42" />
+                    <stop offset="100%" stopColor="#F4F0EB" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 20 Q 30 9 60 20 T 120 20 T 180 20 T 240 20 L 240 40 L 0 40 Z"
+                  fill="url(#riverWaveFront)"
+                />
+                <path
+                  d="M0 20 Q 30 9 60 20 T 120 20 T 180 20 T 240 20"
+                  fill="none"
+                  stroke="rgba(244,154,193,0.78)"
+                  strokeWidth="4.2"
+                />
+                <path
+                  d="M0 20 Q 30 9 60 20 T 120 20 T 180 20 T 240 20"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.96)"
+                  strokeWidth="1.6"
+                />
+              </svg>
+            </div>
+
+            <div className="animate-wave-bob will-change-transform transition-transform duration-200 group-hover/live:-translate-y-1 group-hover/live:scale-[1.03]">
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={getLiveLabel(project.link)}
+                title={getLiveLabel(project.link)}
+                className="glass-pill group inline-flex items-center rounded-full p-1 shadow-[0_12px_30px_rgba(194,89,130,0.28)] transition-shadow duration-200 group-hover/live:shadow-[0_16px_36px_rgba(244,154,193,0.45)]"
+              >
+                <span className="glass-btn-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-[#F4F0EB] sm:text-sm">
+                  <span className="h-2 w-2 rounded-full bg-[#F49AC1] shadow-[0_0_10px_rgba(244,154,193,1)]" />
+                  <span>View Live</span>
+                  <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
+                </span>
+              </a>
+            </div>
+          </motion.div>,
+          document.body,
+        )}
     </div>
   );
 };
